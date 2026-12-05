@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1400" style="background: white;">
+  <metadata>
+    <viewerComment prefix="x-viewer-comment:v1">svg comment added Sat 8-29-2026 9p</viewerComment>
+  </metadata>
+  <defs>
+    <style>
+      .box { fill: white; stroke: #1a1a1a; stroke-width: 2; }
+      .box-accent { fill: #f8f9fa; stroke: #2c3e50; stroke-width: 2; }
+      .box-auth { fill: #e8f4f8; stroke: #1e3a5f; stroke-width: 2; }
+      .box-core { fill: #e6f3ff; stroke: #0f2540; stroke-width: 3; }
+      .text { font-family: Arial, sans-serif; font-size: 14px; fill: #1a1a1a; }
+      .text-small { font-family: Arial, sans-serif; font-size: 11px; fill: #2c3e50; }
+      .text-title { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #0f2540; }
+      .text-header { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1a1a1a; }
+      .arrow { stroke: #2c3e50; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-auth { stroke: #1e3a5f; stroke-width: 2; fill: none; marker-end: url(#arrowhead-auth); }
+      .arrow-data { stroke: #34495e; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead-data); stroke-dasharray: 4,4; }
+      .group-border { fill: none; stroke: #95a5a6; stroke-width: 1.5; stroke-dasharray: 8,4; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2c3e50" />
+    </marker>
+    <marker id="arrowhead-auth" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#1e3a5f" />
+    </marker>
+    <marker id="arrowhead-data" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+  </defs>
+  <!-- Title -->
+  <text x="800" y="30" class="text-header" text-anchor="middle">Microsoft Graph Architecture - GCC Standard</text>
+  <!-- Client Applications Layer -->
+  <rect x="50" y="60" width="1500" height="140" class="group-border" rx="5" />
+  <text x="60" y="80" class="text-title">CLIENT APPLICATIONS LAYER</text>
+  <rect x="80" y="90" width="160" height="90" class="box" />
+  <text x="160" y="110" class="text" text-anchor="middle" font-weight="bold">Web Applications</text>
+  <text x="160" y="130" class="text-small" text-anchor="middle">SPA / React / Angular</text>
+  <text x="160" y="145" class="text-small" text-anchor="middle">ASP.NET / Node.js</text>
+  <text x="160" y="160" class="text-small" text-anchor="middle">Server-side rendering</text>
+  <rect x="260" y="90" width="160" height="90" class="box" />
+  <text x="340" y="110" class="text" text-anchor="middle" font-weight="bold">Mobile Apps</text>
+  <text x="340" y="130" class="text-small" text-anchor="middle">iOS / Android</text>
+  <text x="340" y="145" class="text-small" text-anchor="middle">Xamarin / MAUI</text>
+  <text x="340" y="160" class="text-small" text-anchor="middle">React Native</text>
+  <rect x="440" y="90" width="160" height="90" class="box" />
+  <text x="520" y="110" class="text" text-anchor="middle" font-weight="bold">Desktop Apps</text>
+  <text x="520" y="130" class="text-small" text-anchor="middle">Electron</text>
+  <text x="520" y="145" class="text-small" text-anchor="middle">WPF / WinForms</text>
+  <text x="520" y="160" class="text-small" text-anchor="middle">Tauri</text>
+  <rect x="620" y="90" width="160" height="90" class="box" />
+  <text x="700" y="110" class="text" text-anchor="middle" font-weight="bold">Services/Daemons</text>
+  <text x="700" y="130" class="text-small" text-anchor="middle">Background Services</text>
+  <text x="700" y="145" class="text-small" text-anchor="middle">Scheduled Jobs</text>
+  <text x="700" y="160" class="text-small" text-anchor="middle">App-only access</text>
+  <rect x="800" y="90" width="160" height="90" class="box" />
+  <text x="880" y="110" class="text" text-anchor="middle" font-weight="bold">PowerShell</text>
+  <text x="880" y="130" class="text-small" text-anchor="middle">Microsoft.Graph SDK</text>
+  <text x="880" y="145" class="text-small" text-anchor="middle">ExchangeOnline</text>
+  <text x="880" y="160" class="text-small" text-anchor="middle">Automation scripts</text>
+  <rect x="980" y="90" width="160" height="90" class="box" />
+  <text x="1060" y="110" class="text" text-anchor="middle" font-weight="bold">CLI Tools</text>
+  <text x="1060" y="130" class="text-small" text-anchor="middle">Microsoft Graph CLI</text>
+  <text x="1060" y="145" class="text-small" text-anchor="middle">Azure CLI</text>
+  <text x="1060" y="160" class="text-small" text-anchor="middle">Custom tooling</text>
+  <rect x="1160" y="90" width="160" height="90" class="box" />
+  <text x="1240" y="110" class="text" text-anchor="middle" font-weight="bold">Third-Party</text>
+  <text x="1240" y="130" class="text-small" text-anchor="middle">ISV Applications</text>
+  <text x="1240" y="145" class="text-small" text-anchor="middle">Partner Solutions</text>
+  <text x="1240" y="160" class="text-small" text-anchor="middle">Custom integrations</text>
+  <rect x="1340" y="90" width="160" height="90" class="box" />
+  <text x="1420" y="110" class="text" text-anchor="middle" font-weight="bold">Logic Apps</text>
+  <text x="1420" y="130" class="text-small" text-anchor="middle">Azure Functions</text>
+  <text x="1420" y="145" class="text-small" text-anchor="middle">Power Automate</text>
+  <text x="1420" y="160" class="text-small" text-anchor="middle">Workflow automation</text>
+  <!-- Authentication & Authorization Layer -->
+  <rect x="50" y="230" width="1500" height="240" class="group-border" rx="5" />
+  <text x="60" y="250" class="text-title">AUTHENTICATION &amp; AUTHORIZATION LAYER (Microsoft Identity Platform)</text>
+  <!-- App Registration Methods -->
+  <rect x="80" y="270" width="450" height="180" class="box-auth" />
+  <text x="305" y="290" class="text" text-anchor="middle" font-weight="bold">APP REGISTRATION (Azure AD / Entra ID)</text>
+  <rect x="100" y="300" width="190" height="130" class="box" />
+  <text x="195" y="318" class="text-small" text-anchor="middle" font-weight="bold">Single-Tenant App</text>
+  <text x="195" y="335" class="text-small" text-anchor="middle">• Organization-specific</text>
+  <text x="195" y="350" class="text-small" text-anchor="middle">• GCC Standard tenant</text>
+  <text x="195" y="365" class="text-small" text-anchor="middle">• Restricted to one directory</text>
+  <text x="195" y="380" class="text-small" text-anchor="middle">• App ID (client ID)</text>
+  <text x="195" y="395" class="text-small" text-anchor="middle">• Client secret or certificate</text>
+  <text x="195" y="410" class="text-small" text-anchor="middle">• Redirect URIs configured</text>
+  <rect x="310" y="300" width="200" height="130" class="box" />
+  <text x="410" y="318" class="text-small" text-anchor="middle" font-weight="bold">Multi-Tenant App</text>
+  <text x="410" y="335" class="text-small" text-anchor="middle">• Cross-organization access</text>
+  <text x="410" y="350" class="text-small" text-anchor="middle">• Requires admin consent</text>
+  <text x="410" y="365" class="text-small" text-anchor="middle">• Available to multiple tenants</text>
+  <text x="410" y="380" class="text-small" text-anchor="middle">• Common endpoint</text>
+  <text x="410" y="395" class="text-small" text-anchor="middle">• Publisher verification</text>
+  <text x="410" y="410" class="text-small" text-anchor="middle">• Certification optional</text>
+  <!-- Authentication Flows -->
+  <rect x="560" y="270" width="440" height="180" class="box-auth" />
+  <text x="780" y="290" class="text" text-anchor="middle" font-weight="bold">OAUTH 2.0 / OIDC FLOWS</text>
+  <rect x="580" y="300" width="200" height="65" class="box" />
+  <text x="680" y="318" class="text-small" text-anchor="middle" font-weight="bold">Delegated Access (User)</text>
+  <text x="680" y="335" class="text-small" text-anchor="middle">• Authorization Code Flow</text>
+  <text x="680" y="350" class="text-small" text-anchor="middle">• PKCE for SPAs/mobile</text>
+  <text x="680" y="360" class="text-small" text-anchor="middle">• User context required</text>
+  <rect x="580" y="375" width="200" height="65" class="box" />
+  <text x="680" y="393" class="text-small" text-anchor="middle" font-weight="bold">Application Access (App-only)</text>
+  <text x="680" y="410" class="text-small" text-anchor="middle">• Client Credentials Flow</text>
+  <text x="680" y="425" class="text-small" text-anchor="middle">• No user interaction</text>
+  <text x="680" y="435" class="text-small" text-anchor="middle">• Admin consent required</text>
+  <rect x="790" y="300" width="200" height="140" class="box" />
+  <text x="890" y="318" class="text-small" text-anchor="middle" font-weight="bold">Other Flows</text>
+  <text x="890" y="335" class="text-small" text-anchor="middle">• Device Code Flow</text>
+  <text x="890" y="347" class="text-small" text-anchor="middle">(headless/CLI devices)</text>
+  <text x="890" y="362" class="text-small" text-anchor="middle">• On-Behalf-Of Flow</text>
+  <text x="890" y="374" class="text-small" text-anchor="middle">(middle-tier services)</text>
+  <text x="890" y="389" class="text-small" text-anchor="middle">• Managed Identity</text>
+  <text x="890" y="401" class="text-small" text-anchor="middle">(Azure resources)</text>
+  <text x="890" y="416" class="text-small" text-anchor="middle">• Refresh Token Flow</text>
+  <text x="890" y="428" class="text-small" text-anchor="middle">(long-lived access)</text>
+  <!-- Permissions & Consent -->
+  <rect x="1030" y="270" width="520" height="180" class="box-auth" />
+  <text x="1290" y="290" class="text" text-anchor="middle" font-weight="bold">PERMISSIONS &amp; CONSENT</text>
+  <rect x="1050" y="300" width="240" height="130" class="box" />
+  <text x="1170" y="318" class="text-small" text-anchor="middle" font-weight="bold">Delegated Permissions</text>
+  <text x="1170" y="335" class="text-small" text-anchor="middle">• User must consent</text>
+  <text x="1170" y="350" class="text-small" text-anchor="middle">• Acts on behalf of user</text>
+  <text x="1170" y="365" class="text-small" text-anchor="middle">• Limited to user's access</text>
+  <text x="1170" y="380" class="text-small" text-anchor="middle">Examples:</text>
+  <text x="1170" y="395" class="text-small" text-anchor="middle">User.Read, Mail.Send,</text>
+  <text x="1170" y="410" class="text-small" text-anchor="middle">Files.ReadWrite, Chat.Read</text>
+  <rect x="1300" y="300" width="240" height="130" class="box" />
+  <text x="1420" y="318" class="text-small" text-anchor="middle" font-weight="bold">Application Permissions</text>
+  <text x="1420" y="335" class="text-small" text-anchor="middle">• Admin consent required</text>
+  <text x="1420" y="350" class="text-small" text-anchor="middle">• No user context</text>
+  <text x="1420" y="365" class="text-small" text-anchor="middle">• Full tenant access</text>
+  <text x="1420" y="380" class="text-small" text-anchor="middle">Examples:</text>
+  <text x="1420" y="395" class="text-small" text-anchor="middle">User.Read.All, Mail.ReadWrite,</text>
+  <text x="1420" y="410" class="text-small" text-anchor="middle">Sites.ReadWrite.All</text>
+  <!-- Microsoft Graph Core -->
+  <rect x="350" y="510" width="900" height="160" class="box-core" />
+  <text x="800" y="535" class="text-header" text-anchor="middle">MICROSOFT GRAPH API</text>
+  <text x="800" y="560" class="text" text-anchor="middle">Unified REST API endpoint: https://graph.microsoft.com (GCC Standard)</text>
+  <text x="800" y="580" class="text-small" text-anchor="middle">Versions: /v1.0 (production stable) | /beta (preview features)</text>
+  <rect x="380" y="595" width="200" height="60" class="box-accent" />
+  <text x="480" y="615" class="text-small" text-anchor="middle" font-weight="bold">Core Capabilities</text>
+  <text x="480" y="630" class="text-small" text-anchor="middle">• Batching</text>
+  <text x="480" y="643" class="text-small" text-anchor="middle">• Delta queries</text>
+  <rect x="600" y="595" width="200" height="60" class="box-accent" />
+  <text x="700" y="615" class="text-small" text-anchor="middle" font-weight="bold">Query Features</text>
+  <text x="700" y="630" class="text-small" text-anchor="middle">• $filter, $select, $expand</text>
+  <text x="700" y="643" class="text-small" text-anchor="middle">• $search, $orderby</text>
+  <rect x="820" y="595" width="200" height="60" class="box-accent" />
+  <text x="920" y="615" class="text-small" text-anchor="middle" font-weight="bold">Change Notifications</text>
+  <text x="920" y="630" class="text-small" text-anchor="middle">• Webhooks</text>
+  <text x="920" y="643" class="text-small" text-anchor="middle">• Event subscriptions</text>
+  <rect x="1040" y="595" width="190" height="60" class="box-accent" />
+  <text x="1135" y="615" class="text-small" text-anchor="middle" font-weight="bold">Performance</text>
+  <text x="1135" y="630" class="text-small" text-anchor="middle">• Throttling limits</text>
+  <text x="1135" y="643" class="text-small" text-anchor="middle">• Rate limiting</text>
+  <!-- SDK & Tools Layer -->
+  <rect x="50" y="700" width="280" height="140" class="box-accent" />
+  <text x="190" y="720" class="text" text-anchor="middle" font-weight="bold">CLIENT SDKs</text>
+  <text x="190" y="745" class="text-small" text-anchor="middle">• Microsoft Graph SDK for .NET</text>
+  <text x="190" y="760" class="text-small" text-anchor="middle">• Microsoft Graph SDK for Java</text>
+  <text x="190" y="775" class="text-small" text-anchor="middle">• Microsoft Graph SDK for JavaScript</text>
+  <text x="190" y="790" class="text-small" text-anchor="middle">• Microsoft Graph SDK for Python</text>
+  <text x="190" y="805" class="text-small" text-anchor="middle">• Microsoft Graph SDK for PHP</text>
+  <text x="190" y="820" class="text-small" text-anchor="middle">• Microsoft Graph SDK for Go</text>
+  <rect x="360" y="700" width="280" height="140" class="box-accent" />
+  <text x="500" y="720" class="text" text-anchor="middle" font-weight="bold">POWERSHELL MODULES</text>
+  <text x="500" y="745" class="text-small" text-anchor="middle">• Microsoft.Graph (unified module)</text>
+  <text x="500" y="760" class="text-small" text-anchor="middle">• Microsoft.Graph.Users</text>
+  <text x="500" y="775" class="text-small" text-anchor="middle">• Microsoft.Graph.Mail</text>
+  <text x="500" y="790" class="text-small" text-anchor="middle">• Microsoft.Graph.Files</text>
+  <text x="500" y="805" class="text-small" text-anchor="middle">• Microsoft.Graph.Groups</text>
+  <text x="500" y="820" class="text-small" text-anchor="middle">• ExchangeOnlineManagement (legacy)</text>
+  <rect x="670" y="700" width="280" height="140" class="box-accent" />
+  <text x="810" y="720" class="text" text-anchor="middle" font-weight="bold">GRAPH CONNECTORS</text>
+  <text x="810" y="740" class="text-small" text-anchor="middle">Ingest external content into M365</text>
+  <text x="810" y="760" class="text-small" text-anchor="middle">• Custom data sources</text>
+  <text x="810" y="775" class="text-small" text-anchor="middle">• Third-party systems</text>
+  <text x="810" y="790" class="text-small" text-anchor="middle">• File shares, databases</text>
+  <text x="810" y="805" class="text-small" text-anchor="middle">• CRM, ticketing systems</text>
+  <text x="810" y="820" class="text-small" text-anchor="middle">• Searchable in M365 apps</text>
+  <rect x="980" y="700" width="280" height="140" class="box-accent" />
+  <text x="1120" y="720" class="text" text-anchor="middle" font-weight="bold">GRAPH TOOLKIT</text>
+  <text x="1120" y="740" class="text-small" text-anchor="middle">Pre-built UI components</text>
+  <text x="1120" y="760" class="text-small" text-anchor="middle">• mgt-login</text>
+  <text x="1120" y="775" class="text-small" text-anchor="middle">• mgt-person, mgt-people</text>
+  <text x="1120" y="790" class="text-small" text-anchor="middle">• mgt-agenda, mgt-tasks</text>
+  <text x="1120" y="805" class="text-small" text-anchor="middle">• mgt-file-list</text>
+  <text x="1120" y="820" class="text-small" text-anchor="middle">• Framework agnostic</text>
+  <rect x="1290" y="700" width="260" height="140" class="box-accent" />
+  <text x="1420" y="720" class="text" text-anchor="middle" font-weight="bold">GRAPH EXPLORER</text>
+  <text x="1420" y="740" class="text-small" text-anchor="middle">developer.microsoft.com/graph/</text>
+  <text x="1420" y="752" class="text-small" text-anchor="middle">graph-explorer</text>
+  <text x="1420" y="772" class="text-small" text-anchor="middle">• Interactive API testing</text>
+  <text x="1420" y="787" class="text-small" text-anchor="middle">• Sample queries</text>
+  <text x="1420" y="802" class="text-small" text-anchor="middle">• Code snippets</text>
+  <text x="1420" y="817" class="text-small" text-anchor="middle">• Permission guidance</text>
+  <!-- Microsoft 365 Services Layer -->
+  <rect x="50" y="880" width="1500" height="180" class="group-border" rx="5" />
+  <text x="60" y="900" class="text-title">MICROSOFT 365 SERVICES &amp; DATA</text>
+  <rect x="80" y="920" width="160" height="120" class="box" />
+  <text x="160" y="940" class="text" text-anchor="middle" font-weight="bold">Users &amp; Groups</text>
+  <text x="160" y="960" class="text-small" text-anchor="middle">• Azure AD / Entra</text>
+  <text x="160" y="975" class="text-small" text-anchor="middle">• User profiles</text>
+  <text x="160" y="990" class="text-small" text-anchor="middle">• Group management</text>
+  <text x="160" y="1005" class="text-small" text-anchor="middle">• Organization</text>
+  <text x="160" y="1020" class="text-small" text-anchor="middle">• Directory objects</text>
+  <rect x="260" y="920" width="160" height="120" class="box" />
+  <text x="340" y="940" class="text" text-anchor="middle" font-weight="bold">Exchange Online</text>
+  <text x="340" y="960" class="text-small" text-anchor="middle">• Email (Mail)</text>
+  <text x="340" y="975" class="text-small" text-anchor="middle">• Calendar</text>
+  <text x="340" y="990" class="text-small" text-anchor="middle">• Contacts</text>
+  <text x="340" y="1005" class="text-small" text-anchor="middle">• Mailbox settings</text>
+  <text x="340" y="1020" class="text-small" text-anchor="middle">• Message rules</text>
+  <rect x="440" y="920" width="160" height="120" class="box" />
+  <text x="520" y="940" class="text" text-anchor="middle" font-weight="bold">SharePoint</text>
+  <text x="520" y="960" class="text-small" text-anchor="middle">• Sites</text>
+  <text x="520" y="975" class="text-small" text-anchor="middle">• Lists</text>
+  <text x="520" y="990" class="text-small" text-anchor="middle">• Document libraries</text>
+  <text x="520" y="1005" class="text-small" text-anchor="middle">• Content types</text>
+  <text x="520" y="1020" class="text-small" text-anchor="middle">• Permissions</text>
+  <rect x="620" y="920" width="160" height="120" class="box" />
+  <text x="700" y="940" class="text" text-anchor="middle" font-weight="bold">OneDrive</text>
+  <text x="700" y="960" class="text-small" text-anchor="middle">• Personal files</text>
+  <text x="700" y="975" class="text-small" text-anchor="middle">• Drive items</text>
+  <text x="700" y="990" class="text-small" text-anchor="middle">• Sharing</text>
+  <text x="700" y="1005" class="text-small" text-anchor="middle">• Thumbnails</text>
+  <text x="700" y="1020" class="text-small" text-anchor="middle">• Special folders</text>
+  <rect x="800" y="920" width="160" height="120" class="box" />
+  <text x="880" y="940" class="text" text-anchor="middle" font-weight="bold">Microsoft Teams</text>
+  <text x="880" y="960" class="text-small" text-anchor="middle">• Teams</text>
+  <text x="880" y="975" class="text-small" text-anchor="middle">• Channels</text>
+  <text x="880" y="990" class="text-small" text-anchor="middle">• Chats</text>
+  <text x="880" y="1005" class="text-small" text-anchor="middle">• Messages</text>
+  <text x="880" y="1020" class="text-small" text-anchor="middle">• Tabs &amp; apps</text>
+  <rect x="980" y="920" width="160" height="120" class="box" />
+  <text x="1060" y="940" class="text" text-anchor="middle" font-weight="bold">Planner &amp; Tasks</text>
+  <text x="1060" y="960" class="text-small" text-anchor="middle">• Plans</text>
+  <text x="1060" y="975" class="text-small" text-anchor="middle">• Buckets</text>
+  <text x="1060" y="990" class="text-small" text-anchor="middle">• Tasks</text>
+  <text x="1060" y="1005" class="text-small" text-anchor="middle">• To-Do integration</text>
+  <text x="1060" y="1020" class="text-small" text-anchor="middle">• Assignment</text>
+  <rect x="1160" y="920" width="160" height="120" class="box" />
+  <text x="1240" y="940" class="text" text-anchor="middle" font-weight="bold">Insights &amp; Analytics</text>
+  <text x="1240" y="960" class="text-small" text-anchor="middle">• People insights</text>
+  <text x="1240" y="975" class="text-small" text-anchor="middle">• Trending content</text>
+  <text x="1240" y="990" class="text-small" text-anchor="middle">• Usage reports</text>
+  <text x="1240" y="1005" class="text-small" text-anchor="middle">• Activity feed</text>
+  <text x="1240" y="1020" class="text-small" text-anchor="middle">• MyAnalytics</text>
+  <rect x="1340" y="920" width="160" height="120" class="box" />
+  <text x="1420" y="940" class="text" text-anchor="middle" font-weight="bold">Security &amp; Compliance</text>
+  <text x="1420" y="960" class="text-small" text-anchor="middle">• Security Center</text>
+  <text x="1420" y="975" class="text-small" text-anchor="middle">• Threat detection</text>
+  <text x="1420" y="990" class="text-small" text-anchor="middle">• DLP policies</text>
+  <text x="1420" y="1005" class="text-small" text-anchor="middle">• eDiscovery</text>
+  <text x="1420" y="1020" class="text-small" text-anchor="middle">• Audit logs</text>
+  <!-- Additional Services -->
+  <rect x="50" y="1080" width="1500" height="100" class="group-border" rx="5" />
+  <text x="60" y="1100" class="text-title">ADDITIONAL SERVICES &amp; FEATURES</text>
+  <rect x="80" y="1115" width="140" height="50" class="box" />
+  <text x="150" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Search</text>
+  <text x="150" y="150" class="text-small" text-anchor="middle">M365 content</text>
+  <rect x="240" y="1115" width="140" height="50" class="box" />
+  <text x="310" y="1135" class="text-small" text-anchor="middle" font-weight="bold">OneNote</text>
+  <text x="310" y="1150" class="text-small" text-anchor="middle">Notebooks</text>
+  <rect x="400" y="1115" width="140" height="50" class="box" />
+  <text x="470" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Bookings</text>
+  <text x="470" y="1150" class="text-small" text-anchor="middle">Appointments</text>
+  <rect x="560" y="1115" width="140" height="50" class="box" />
+  <text x="630" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Device Management</text>
+  <text x="630" y="1150" class="text-small" text-anchor="middle">Intune</text>
+  <rect x="720" y="1115" width="140" height="50" class="box" />
+  <text x="790" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Print</text>
+  <text x="790" y="1150" class="text-small" text-anchor="middle">Universal Print</text>
+  <rect x="880" y="1115" width="140" height="50" class="box" />
+  <text x="950" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Presence</text>
+  <text x="950" y="1150" class="text-small" text-anchor="middle">Status/availability</text>
+  <rect x="1040" y="1115" width="140" height="50" class="box" />
+  <text x="1110" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Subscriptions</text>
+  <text x="1110" y="1150" class="text-small" text-anchor="middle">Licenses</text>
+  <rect x="1200" y="1115" width="140" height="50" class="box" />
+  <text x="1270" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Education</text>
+  <text x="1270" y="1150" class="text-small" text-anchor="middle">Schools/classes</text>
+  <rect x="1360" y="1115" width="140" height="50" class="box" />
+  <text x="1430" y="1135" class="text-small" text-anchor="middle" font-weight="bold">Notifications</text>
+  <text x="1430" y="1150" class="text-small" text-anchor="middle">User notifications</text>
+  <!-- GCC Standard Info -->
+  <rect x="50" y="1210" width="700" height="100" class="box-accent" />
+  <text x="400" y="1230" class="text" text-anchor="middle" font-weight="bold">GCC STANDARD CONSIDERATIONS</text>
+  <text x="400" y="1250" class="text-small" text-anchor="middle">• Endpoint: https://graph.microsoft.com (commercial endpoint)</text>
+  <text x="400" y="1265" class="text-small" text-anchor="middle">• Azure AD endpoint: login.microsoftonline.com</text>
+  <text x="400" y="1280" class="text-small" text-anchor="middle">• Same features as commercial M365</text>
+  <text x="400" y="1295" class="text-small" text-anchor="middle">• Meets US government compliance requirements (FedRAMP Moderate)</text>
+  <rect x="780" y="1210" width="770" height="100" class="box-accent" />
+  <text x="1165" y="1230" class="text" text-anchor="middle" font-weight="bold">KEY DIFFERENCES FROM COMMERCIAL</text>
+  <text x="1165" y="1250" class="text-small" text-anchor="middle">• GCC High uses graph.microsoft.us endpoint (not applicable to GCC Standard)</text>
+  <text x="1165" y="1265" class="text-small" text-anchor="middle">• Some preview features may have delayed availability</text>
+  <text x="1165" y="1280" class="text-small" text-anchor="middle">• Tenant isolation with government compliance</text>
+  <text x="1165" y="1295" class="text-small" text-anchor="middle">• Validated against CJIS, ITAR, and other federal requirements</text>
+  <!-- Data Flow Arrows -->
+  <!-- Clients to Auth -->
+  <path d="M 400 180 L 400 270" class="arrow-auth" />
+  <path d="M 800 180 L 800 270" class="arrow-auth" />
+  <path d="M 1200 180 L 1200 270" class="arrow-auth" />
+  <!-- Auth to Graph Core -->
+  <path d="M 300 470 L 300 550 L 350 550" class="arrow-auth" />
+  <path d="M 800 470 L 800 510" class="arrow-auth" />
+  <path d="M 1300 470 L 1300 550 L 1250 550" class="arrow-auth" />
+  <!-- Graph to SDKs/Tools -->
+  <path d="M 450 670 L 190 700" class="arrow" />
+  <path d="M 650 670 L 500 700" class="arrow" />
+  <path d="M 810 670 L 810 700" class="arrow" />
+  <path d="M 1050 670 L 1120 700" class="arrow" />
+  <!-- Graph to Services -->
+  <path d="M 500 670 L 340 920" class="arrow-data" />
+  <path d="M 700 670 L 700 920" class="arrow-data" />
+  <path d="M 900 670 L 880 920" class="arrow-data" />
+  <path d="M 1100 670 L 1240 920" class="arrow-data" />
+  <!-- SDKs to Clients (feedback loop) -->
+  <path d="M 160 180 L 100 180 L 100 720 L 130 720" class="arrow-data" />
+  <path d="M 880 180 L 920 180 L 920 720 L 910 720" class="arrow-data" />
+  <!-- Graph Connectors bidirectional -->
+  <path d="M 810 840 L 800 850 L 800 880" class="arrow-data" />
+  <path d="M 800 880 L 810 870" class="arrow-data" transform="scale(1,-1) translate(0,-1760)" />
+  <!-- Services to Additional Services -->
+  <path d="M 500 1040 L 500 1115" class="arrow-data" />
+  <path d="M 800 1040 L 800 1115" class="arrow-data" />
+  <path d="M 1100 1040 L 1100 1115" class="arrow-data" />
+  <!-- Legend -->
+  <rect x="1320" y="1340" width="230" height="50" class="box" stroke-width="1" />
+  <text x="1330" y="1355" class="text-small" font-weight="bold">Legend:</text>
+  <line x1="1330" y1="1365" x2="1360" y2="1365" class="arrow-auth" />
+  <text x="1365" y="1368" class="text-small">Authentication flow</text>
+  <line x1="1330" y1="1377" x2="1360" y2="1377" class="arrow" />
+  <text x="1365" y="1380" class="text-small">API/SDK access</text>
+  <line x1="1330" y1="1389" x2="1360" y2="1389" class="arrow-data" />
+  <text x="1365" y="1392" class="text-small">Data flow</text>
+</svg>

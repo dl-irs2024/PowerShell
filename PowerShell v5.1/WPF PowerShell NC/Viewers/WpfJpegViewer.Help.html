@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WpfJpegViewer Help</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Segoe UI, Arial, sans-serif; font-size: 15px; color: #222; background: #f7f8fa; display: flex; flex-direction: column; min-height: 100vh; }
+  header { background: #1a2745; color: #fff; padding: 22px 36px 16px 36px; }
+  header h1 { font-size: 1.7em; letter-spacing: 0.03em; }
+  header p { color: #aec3e8; margin-top: 4px; font-size: 0.95em; }
+  .layout { display: flex; flex: 1; }
+  nav { width: 230px; min-width: 180px; background: #edf1f8; border-right: 1px solid #c8d3e8; padding: 22px 14px 22px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; }
+  nav h2 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.08em; color: #445; margin-bottom: 10px; }
+  nav ol { padding-left: 18px; }
+  nav li { margin: 5px 0; }
+  nav a { color: #1a4a9e; text-decoration: none; font-size: 0.93em; }
+  nav a:hover { text-decoration: underline; }
+  main { flex: 1; padding: 32px 44px; max-width: 860px; }
+  h2 { font-size: 1.25em; color: #1a2745; margin-top: 36px; margin-bottom: 2px; border-bottom: 2px solid #c8d3e8; padding-bottom: 4px; }
+  h3 { font-size: 1.02em; color: #1a2745; margin-top: 16px; }
+  .top-link { display: block; margin-bottom: 12px; }
+  p { margin: 10px 0; line-height: 1.65; }
+  ul, ol { margin: 8px 0 8px 22px; line-height: 1.7; }
+  li { margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th { background: #1a2745; color: #fff; padding: 7px 12px; text-align: left; font-size: 0.93em; }
+  td { padding: 6px 12px; border-bottom: 1px solid #dde4f0; }
+  tr:nth-child(even) td { background: #f0f3fa; }
+  code { background: #e8ecf5; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.93em; }
+  pre { background: #e8ecf5; padding: 8px 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; }
+  .note { background: #fff8e1; border-left: 4px solid #f0b429; padding: 8px 14px; margin: 12px 0; border-radius: 3px; }
+  .pill { display: inline-block; background: #4C1D95; color: #fff; font-weight: bold; border-radius: 4px; padding: 0 6px; font-size: 0.9em; }
+  footer { background: #1a2745; color: #aec3e8; text-align: center; padding: 12px; font-size: 0.87em; }
+</style>
+</head>
+<body>
+<a name="top"></a>
+<header>
+  <h1>WpfJpegViewer Help</h1>
+  <p>PowerShell 5.1 WPF image viewer for JPEG and SVG files (<code>WpfJpegViewer.Paste.SVG.Caption.Dec2026.ps1</code>)</p>
+</header>
+<div class="layout">
+<nav>
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#section1">Overview</a></li>
+    <li><a href="#section2">Adding and Removing Files</a></li>
+    <li><a href="#section3">File List</a></li>
+    <li><a href="#section4">Image Viewer and Zoom</a></li>
+    <li><a href="#section5">Navigation</a></li>
+    <li><a href="#section6">Maximize Mode</a></li>
+    <li><a href="#section7">Image Properties</a></li>
+    <li><a href="#section8">Comment Editing</a></li>
+    <li><a href="#section9">Paste Image From Clipboard</a></li>
+    <li><a href="#section10">Caption</a></li>
+    <li><a href="#section11">SVG Support</a></li>
+    <li><a href="#section12">Keyboard and Mouse Shortcuts</a></li>
+    <li><a href="#section13">Status Bar</a></li>
+    <li><a href="#section14">Settings File</a></li>
+    <li><a href="#section15">About Dialog and Splash Screen</a></li>
+  </ol>
+</nav>
+<main>
+
+<a name="section1"></a>
+<h2>1. Overview</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>WpfJpegViewer is a single-file PowerShell 5.1 WPF application for browsing, viewing and annotating <code>.jpg</code>, <code>.jpeg</code>, <code>.jfif</code> and <code>.svg</code> files. Run the <code>.ps1</code> script directly; nothing needs to be installed.</p>
+<p>Main features:</p>
+<ul>
+  <li>A file list that switches between Card and Table layouts depending on its width.</li>
+  <li>Zoom (Fit, Fit Width, Fit Height, custom) and pan.</li>
+  <li>A Maximize mode that shows only the image and its comment.</li>
+  <li>Inline comment editing for JPEG and SVG.</li>
+  <li>Pasting clipboard images as JPEG files, with an automatic file name and comment.</li>
+  <li>A caption generator that saves a captioned JPEG copy.</li>
+</ul>
+<p>Window positions, the file list and viewer preferences are saved when the app closes.</p>
+
+<a name="section2"></a>
+<h2>2. Adding and Removing Files</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>The top toolbar has these buttons:</p>
+<ul>
+  <li><strong>Add Files</strong> - pick one or more <code>.jpg</code>, <code>.jpeg</code>, <code>.jfif</code> or <code>.svg</code> files.</li>
+  <li><strong>Add Folder</strong> - adds every supported image in the chosen folder. Sub-folders are not included.</li>
+  <li><strong>Paste</strong> - saves a clipboard image as a new JPEG file. See <a href="#section9">Paste Image From Clipboard</a>.</li>
+  <li><strong>Clear</strong> - empties the file list and resets the viewer.</li>
+</ul>
+<p>You can also:</p>
+<ul>
+  <li><strong>Drag and drop</strong> files or folders onto the window or onto the file list. Folders add their supported images, without sub-folders.</li>
+  <li><strong>Right-click the list and choose Remove File From List</strong> to remove the selected file(s) from the list. The files on disk are not touched.</li>
+</ul>
+<p>Files are added to the current list and duplicates are skipped. When the app closes, the list and the selected file are saved; files that still exist are restored at the next start.</p>
+
+<a name="section3"></a>
+<h2>3. File List</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>The list on the left switches layout automatically by width. There is no toggle button.</p>
+<ul>
+  <li><strong>Card layout</strong> (narrow list) - each card shows:
+    <ul>
+      <li>The file type and name, and the date modified.</li>
+      <li>Pills for the format (JPEG/SVG), <strong>W</strong>, <strong>H</strong> and <strong>DPI</strong>.</li>
+      <li>A dark purple <span class="pill">Caption</span> pill, to the right of DPI, when captioned (see below).</li>
+      <li>The standard resolution name when it matches one (e.g. <em>Full HD</em>, <em>QHD/2K</em>).</li>
+      <li>The file size and the compression ratio.</li>
+      <li>A yellow note icon when the image has a comment. Hover over it to see the comment.</li>
+    </ul>
+  </li>
+  <li><strong>Table layout</strong> (list wider than about 500 px) - columns:
+    <ul>
+      <li><strong>C</strong> (comment icon), <strong>Type</strong>, <strong>Name</strong>, <strong>Modified</strong>, <strong>W</strong>, <strong>H</strong>, <strong>DPI</strong>.</li>
+      <li><strong>Captioned</strong>, <strong>Resolution</strong>, <strong>Size</strong>, <strong>Ratio</strong>.</li>
+    </ul>
+  </li>
+</ul>
+<p><strong>Sorting (Table layout):</strong> click a column header to sort, and click it again to reverse. These columns sort: Name, Modified, W, H, DPI, Captioned, Resolution, Size and Ratio.</p>
+<p><strong>When an image counts as captioned.</strong> The <span class="pill">Caption</span> pill and the <strong>Captioned</strong> column appear when the file name contains the word <code>caption</code> in any letter case, for example <code>photo.caption.jpg</code> or <code>My Caption Notes.svg</code>. Nothing else is checked.</p>
+<p><strong>Resizing the panes:</strong></p>
+<ul>
+  <li><strong>Double-click the splitter</strong> between the list and the viewer to cycle the list width through 50%, 25% and the original width.</li>
+  <li>The splitter between the image and the properties/comment area cycles the same way.</li>
+</ul>
+
+<a name="section4"></a>
+<h2>4. Image Viewer and Zoom</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>Selecting a file shows it in the viewer on the right.</p>
+<p>Toolbar buttons:</p>
+<ul>
+  <li><strong>Fit</strong> - shows the whole image.</li>
+  <li><strong>Fit Width</strong> - fills the viewer width. Shortcut: <code>Ctrl+2</code>.</li>
+  <li><strong>Fit Height</strong> - fills the viewer height.</li>
+  <li><strong>R</strong> - resets the view: Fit, then scrolls to the top-left.</li>
+  <li><strong>-</strong> and <strong>+</strong> - zoom out or in by 20%. The current zoom is shown as <em>Zoom: NN%</em>.</li>
+</ul>
+<p>Mouse:</p>
+<ul>
+  <li><strong>Mouse wheel</strong> over the image - zoom in or out (12% per step).</li>
+  <li><strong>Click and drag</strong> - pan the image.</li>
+  <li><strong>Double-click the image</strong> - Fit Width.</li>
+</ul>
+<p><strong>Zoom is remembered.</strong> The zoom mode (Fit, Fit Width, Fit Height or custom) applies to every image you select. It is also saved when the app closes, along with the custom zoom level, and restored at the next start.</p>
+
+<a name="section5"></a>
+<h2>5. Navigation</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<ul>
+  <li><strong>Prev</strong> and <strong>Next</strong> toolbar buttons.</li>
+  <li>The <strong>&lt;</strong> and <strong>&gt;</strong> arrows that appear when you hover over the image.</li>
+  <li><strong>Left Arrow</strong> and <strong>Right Arrow</strong> keys.</li>
+  <li>Clicking any item in the file list.</li>
+</ul>
+<p>Navigation wraps around: Next on the last file goes to the first, and Prev on the first goes to the last.</p>
+
+<a name="section6"></a>
+<h2>6. Maximize Mode</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p><strong>Maximize</strong> fills the screen with the image and the comment panel:</p>
+<ul>
+  <li>The window becomes borderless, topmost and maximized.</li>
+  <li>The toolbar, file list, properties grid and status bar are hidden.</li>
+  <li>The comment panel stays at the bottom.</li>
+</ul>
+<p>To leave Maximize mode, click <strong>Close Maximized</strong> or press <code>Esc</code>.</p>
+<p>For an SVG that the embedded viewer cannot zoom, <strong>Maximize</strong> opens the file in Microsoft Edge instead (or in the default app if Edge is unavailable).</p>
+
+<a name="section7"></a>
+<h2>7. Image Properties</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>The <strong>Image Properties</strong> grid shows these values for the selected file:</p>
+<ul>
+  <li>File type and name, comment source, full path and size.</li>
+  <li>Date created and date modified.</li>
+  <li>Pixel width and height.</li>
+  <li>For JPEG: horizontal and vertical DPI, and the raw format.</li>
+</ul>
+<p>Any URLs in the comment are listed as <strong>Comment URL</strong> rows. Click a URL row to open it in your browser.</p>
+<p>Toolbar buttons:</p>
+<ul>
+  <li><strong>Copy Properties</strong> - copies the grid in the format chosen in the drop-down: <em>Text</em>, <em>PSObject format</em>, <em>CSV</em> or <em>TSV Tab separated</em>. The choice is remembered.</li>
+  <li><strong>Caption</strong> - opens the caption dialog. JPEG only; see <a href="#section10">Caption</a>.</li>
+  <li><strong>Copy Image</strong> - copies the displayed JPEG to the clipboard. Not available for SVG yet.</li>
+</ul>
+
+<a name="section8"></a>
+<h2>8. Comment Editing</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>The <strong>Image Comment</strong> panel shows the comment stored in the file, and has these buttons:</p>
+<ul>
+  <li><strong>Edit</strong> - makes the comment box editable.</li>
+  <li><strong>Save</strong> - writes the comment to the file.</li>
+  <li><strong>Revert</strong> - discards your edits.</li>
+  <li><strong>Copy Comment</strong> - copies the comment text to the clipboard.</li>
+</ul>
+<p>How the comment is stored:</p>
+<ul>
+  <li><strong>JPEG:</strong> written to the EXIF <code>ImageDescription</code> (ASCII) and <code>XPComment</code> (Unicode) fields. The file is re-saved in place at JPEG quality 100.</li>
+  <li><strong>SVG:</strong> stored in a <code>&lt;metadata&gt;</code> element (<code>x-viewer-comment:v1</code>). Adding a comment renames the file with a <code>.note</code> suffix, for example <code>diagram.note.svg</code>. Clearing the comment removes the suffix.</li>
+</ul>
+<div class="note"><strong>Note:</strong> If you select another file while editing, unsaved edits are discarded.</div>
+
+<a name="section9"></a>
+<h2>9. Paste Image From Clipboard</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>Click <strong>Paste</strong>, or press <code>Ctrl+V</code> in the main window, to open the <strong>Paste JPEG From Clipboard</strong> dialog.</p>
+<ul>
+  <li><code>Ctrl+V</code> only opens the dialog when the clipboard holds an image. Otherwise the status bar says so.</li>
+  <li>While you are typing in an editable text box, such as when editing a comment, <code>Ctrl+V</code> pastes text as usual.</li>
+</ul>
+<p>The dialog loads the clipboard image automatically. <strong>Paste From Clipboard</strong> reloads it.</p>
+<h3>File name box</h3>
+<p>Pre-filled and editable:</p>
+<pre><code>PasteImage_&lt;App&gt;_&lt;W&gt;x&lt;H&gt;_&lt;dpi&gt;dpi_&lt;Day&gt;_&lt;yyyy-MM-dd_HHmmss&gt;_&lt;TZ&gt;.jpg
+e.g. PasteImage_msedge_1920x1080_96dpi_Fri_2026-12-04_154512_EST.jpg</code></pre>
+<ul>
+  <li><em>App</em> is the last app you used before switching back to the viewer, for example <code>msedge</code>, <code>OUTLOOK</code> or <code>SnippingTool</code>.</li>
+  <li>If no app was recorded, <em>App</em> is the app that owns the clipboard, otherwise <code>Unknown</code>.</li>
+  <li>Taskbar, desktop, Alt+Tab and Start/Search windows are ignored.</li>
+</ul>
+<h3>JPEG Comment box</h3>
+<p>Pre-filled:</p>
+<pre><code>&lt;file name&gt; | &lt;W&gt; x &lt;H&gt; px | &lt;dpi&gt; DPI | &lt;Day&gt; &lt;yyyy-MM-dd HH:mm:ss&gt; &lt;time zone&gt; (UTC±hh:mm)</code></pre>
+<ul>
+  <li>While you leave the comment unchanged, it follows edits to the file name. Once you type in it, your text is kept.</li>
+</ul>
+<h3>Save</h3>
+<ol>
+  <li>The Windows Save dialog opens with the file name already filled in. The folder is the selected image's folder; if there is none, the last paste folder; otherwise Pictures. A <code>Captioned\</code> folder is replaced by its parent, so saving a caption copy doesn't move you into <code>Captioned\</code>. <strong>Add Files</strong> and <strong>Add Folder</strong> start in the same folder.</li>
+  <li>The image is written once at JPEG quality 100, with its DPI and the comment embedded.</li>
+  <li>The new file is added to the list and selected.</li>
+</ol>
+
+<a name="section10"></a>
+<h2>10. Caption</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p><strong>Caption</strong> (Image Properties toolbar, JPEG only) opens <strong>Add Caption to JPEG</strong>. It adds a colored gradient band with a title and subtitle at the top of the image. The original file is never changed.</p>
+<h3>Caption Title</h3>
+<ul>
+  <li>Taken from the file name, without suffixes such as <code>.note</code>, <code>.caption</code>, <code>(2)</code> and <code>_2x</code>.</li>
+  <li>Only the text before the first <code> - </code> is used. It is title-cased and limited to 7 words.</li>
+  <li>For pasted files (<code>PasteImage_...</code>), the title is <strong>Pasted from &lt;App&gt;</strong> unless more text follows the time stamp.</li>
+</ul>
+<h3>Subtitle</h3>
+<ul>
+  <li>A short summary of the comment, taken from the first line or sentence.</li>
+  <li>URLs and filler words (<em>the, a, an, this, very, just...</em>) are removed.</li>
+  <li>At most 45 characters, ending on a whole word.</li>
+  <li>For pasted files, the automatic metadata line is skipped. If no other text exists, the subtitle is the paste date and time, for example <code>Fri 2026-12-04 15:45 EST</code>.</li>
+</ul>
+<h3>Placement</h3>
+<ul>
+  <li><em>Extend - make image taller</em> (default) - the band is added above the full image.</li>
+  <li><em>Overlay - same size (semi-transparent)</em> - the band is drawn over the top of the image.</li>
+</ul>
+<h3>Color Theme</h3>
+<ul>
+  <li><em>Auto (from image)</em> samples the top of the image and picks Navy Blue, Maroon or Twilight Purple for contrast.</li>
+  <li>Or pick Navy Blue, Forest Green, Maroon, Slate / Dark or Twilight Purple.</li>
+</ul>
+<h3>Border and preview</h3>
+<ul>
+  <li><strong>Add contrasting border</strong> - draws a thin border around the whole image.</li>
+  <li><strong>Preview</strong> - updates shortly after each change. It is downscaled for speed.</li>
+</ul>
+<h3>Save Copy</h3>
+<ul>
+  <li>Writes <code>Captioned\&lt;base&gt;.caption.jpg</code> next to the original at full resolution and JPEG quality 100, keeping the original's comment.</li>
+  <li>The <code>Captioned\</code> folder is created if needed. A source already inside <code>Captioned\</code> is saved in that same folder.</li>
+  <li>Existing names are numbered, for example <code>photo.caption (1).jpg</code>.</li>
+  <li>The copy is added to the list and selected, and the original gets the <span class="pill">Caption</span> pill.</li>
+  <li>Placement, theme and border choices are remembered.</li>
+</ul>
+
+<a name="section11"></a>
+<h2>11. SVG Support</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>SVG files are shown in an embedded WPF <code>WebBrowser</code> control (the Internet Explorer engine).</p>
+<ul>
+  <li><strong>Zoom:</strong> the zoom buttons, Fit modes and mouse wheel work for SVG through browser zoom.</li>
+  <li><strong>If the browser cannot zoom:</strong> the zoom buttons are hidden, the zoom readout shows <em>Zoom: external (Edge)</em>, and <strong>Maximize</strong> opens the SVG in Microsoft Edge.</li>
+  <li><strong>Comments:</strong> SVG comments are supported; see <a href="#section8">Comment Editing</a>.</li>
+  <li><strong>Not available for SVG:</strong> Caption and Copy Image.</li>
+</ul>
+
+<a name="section12"></a>
+<h2>12. Keyboard and Mouse Shortcuts</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<table>
+  <tr><th>Key / Mouse</th><th>Action</th></tr>
+  <tr><td><code>Ctrl+V</code></td><td>Open the Paste dialog (when the clipboard has an image and no editable text box has focus). The <strong>Paste</strong> button shows a small yellow <code>V</code> badge.</td></tr>
+  <tr><td><code>Ctrl+2</code></td><td>Fit Width. The <strong>Fit Width</strong> button shows a small yellow <code>2</code> badge.</td></tr>
+  <tr><td><code>Left Arrow</code></td><td>Previous image (wraps)</td></tr>
+  <tr><td><code>Right Arrow</code></td><td>Next image (wraps)</td></tr>
+  <tr><td><code>Esc</code></td><td>Leave Maximize mode</td></tr>
+  <tr><td>Mouse wheel over image</td><td>Zoom in / out</td></tr>
+  <tr><td>Click + drag image</td><td>Pan</td></tr>
+  <tr><td>Double-click image</td><td>Fit Width</td></tr>
+  <tr><td>Double-click a splitter</td><td>Cycle pane size: 50% / 25% / original</td></tr>
+  <tr><td>Right-click file list</td><td>Remove File From List</td></tr>
+</table>
+
+<a name="section13"></a>
+<h2>13. Status Bar</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>From left to right:</p>
+<ul>
+  <li><strong>About</strong> - opens the About dialog.</li>
+  <li><strong>?</strong> - opens this help (<code>WpfJpegViewer.Help.html</code>) in your default browser.</li>
+  <li><strong>Version</strong> - a toolbox emoji followed by the version, build and the script's last-modified date, e.g. <code>v1.0.0 build 2 · 2026-12-04</code>. Hover over it to see the script file name.</li>
+  <li><strong>Current</strong> - the selected file.</li>
+  <li><strong>Files / Total Size / Disk Free</strong> - for the loaded list.</li>
+  <li><strong>Status</strong> - the result of the latest action.</li>
+</ul>
+
+<a name="section14"></a>
+<h2>14. Settings File</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>Settings are saved to <code>WpfJpegViewer.Settings.json</code>, next to the script, when the app closes. If that file is missing, the older <code>WpfJpegViewer.Prompts.Settings.json</code> is read instead.</p>
+<table>
+  <tr><th>Key</th><th>Contents</th></tr>
+  <tr><td><code>Window</code></td><td>Main window position, size and state</td></tr>
+  <tr><td><code>DebugWindow</code>, <code>AboutWindow</code>, <code>PasteWindow</code>, <code>CaptionWindow</code></td><td>Dialog positions and sizes</td></tr>
+  <tr><td><code>LastFiles</code>, <code>LastSelectedFile</code></td><td>File list restored at startup</td></tr>
+  <tr><td><code>LastCopyFormat</code></td><td>Copy Properties format</td></tr>
+  <tr><td><code>Caption</code></td><td><code>Placement</code>, <code>ColorTheme</code>, <code>BorderEnabled</code>, <code>OverlayOpacity</code></td></tr>
+  <tr><td><code>LastPasteFolder</code></td><td>Fallback folder for the Paste Save dialog</td></tr>
+  <tr><td><code>View</code></td><td><code>ZoomMode</code> (Fit, FitWidth, FitHeight, Custom) and <code>Zoom</code> (custom zoom level)</td></tr>
+</table>
+<p>To reset everything, close the app, delete <code>WpfJpegViewer.Settings.json</code> and start again.</p>
+
+<a name="section15"></a>
+<h2>15. About Dialog and Splash Screen</h2>
+<a href="#top" class="top-link" style="font-size:0.8em; color:#666;">▲ Top</a>
+<p>At startup the About dialog appears as a splash screen and closes after 5 seconds. The <strong>About</strong> button opens it at any time.</p>
+<p>The dialog shows:</p>
+<ul>
+  <li>The app description, supported formats and the PowerShell version.</li>
+  <li>A toggle for technical references and display notes.</li>
+  <li>Links to the JPEG specification, the EXIF specification and the Windows Imaging Component documentation.</li>
+</ul>
+<p>When it is opened from the About button, an <strong>Append Test URL</strong> button adds a test URL to the current comment. The <strong>Debug</strong> button is disabled (under construction).</p>
+
+</main>
+</div>
+<footer>WpfJpegViewer &mdash; PowerShell 5.1 WPF &mdash; Help updated December 4, 2026</footer>
+</body>
+</html>

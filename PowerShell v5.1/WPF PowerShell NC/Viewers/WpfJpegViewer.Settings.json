@@ -1,0 +1,59 @@
+﻿{
+    "Window":  {
+                   "Left":  -554,
+                   "Top":  -900,
+                   "Width":  1400,
+                   "Height":  852,
+                   "State":  "Maximized"
+               },
+    "AboutWindow":  {
+                        "Left":  -1270,
+                        "Top":  266,
+                        "Width":  620,
+                        "Height":  780
+                    },
+    "LastPasteFolder":  "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents",
+    "Caption":  {
+                    "Placement":  "Extend",
+                    "ColorTheme":  "Auto (from image)",
+                    "BorderEnabled":  true,
+                    "OverlayOpacity":  0.88
+                },
+    "LastFiles":  [
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\2026\\Sample Files\\Microsoft Graph API B\u0026W - microsoft_graph_gcc_standard_wireframe_2x.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\2026\\Sample Files\\Microsoft Graph API B\u0026W - Boxy - microsoft_graph_gcc_standard_wireframe.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\2026\\Sample Files\\Microsoft Graph API B\u0026W - microsoft_graph_gcc_standard_wireframe_2x.caption.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\PastedImage_20261204_160410.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\PastedImage_20261204_160410.caption.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\PastedImage_20261204_160729.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\PastedImage_20261204_160729.caption.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\PasteImage_mblctr_1004x496_96dpi_Fri_2026-12-04_212424_EST.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\Captioned\\PasteImage_mblctr_1004x496_96dpi_Fri_2026-12-04_212424_EST.caption.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\PasteImage_Notepad_1293x838_96dpi_Fri_2026-12-04_212555_EST.jpg",
+                      "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\Captioned\\PasteImage_Notepad_1293x838_96dpi_Fri_2026-12-04_212555_EST.caption.jpg"
+                  ],
+    "CaptionWindow":  {
+                          "Left":  -304,
+                          "Top":  -794,
+                          "Width":  900,
+                          "Height":  640
+                      },
+    "DebugWindow":  {
+                        "Left":  860,
+                        "Top":  0,
+                        "Width":  420,
+                        "Height":  595
+                    },
+    "LastSelectedFile":  "C:\\Users\\YMJNB\\OneDrive - Internal Revenue Service\\Documents\\Captioned\\PasteImage_Notepad_1293x838_96dpi_Fri_2026-12-04_212555_EST.caption.jpg",
+    "PasteWindow":  {
+                        "Left":  -184,
+                        "Top":  -754,
+                        "Width":  660,
+                        "Height":  560
+                    },
+    "View":  {
+                 "ZoomMode":  "Custom",
+                 "Zoom":  0.65453384418901661
+             },
+    "LastCopyFormat":  "Text"
+}
