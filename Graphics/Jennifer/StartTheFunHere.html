@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start the Fun Here - Jennifer's Funbench</title>
+<style>
+:root {
+  --bg1: #E9FBF8; --bg2: #F6EEFF; --ink: #3E4C5E; --card: #FFFFFF; --line: #2B3A4A;
+  --a1: #7FD1C7; --a2: #B8A9E3; --a3: #F7B7A3; --a4: #F3D9A4; --a5: #9AD0EC; --a6: #F2A7C3;
+  --font: "Comic Sans MS", "Comic Neue", "Segoe UI", sans-serif; --head: "Comic Sans MS", "Segoe UI Black", sans-serif;
+  --radius: 22px; --shadow: 0 8px 0 rgba(0,0,0,.12), 0 16px 30px rgba(0,0,0,.12);
+}
+body[data-theme="Business"] {
+  --bg1: #EEF2F7; --bg2: #DCE5F0; --ink: #1B2533; --card: #FFFFFF; --line: #1F3A5F;
+  --a1: #2F5D8A; --a2: #4F86C6; --a3: #C9A227; --a4: #8A99AD; --a5: #2E7D32; --a6: #6A4C93;
+  --font: "Segoe UI", Arial, sans-serif; --head: "Segoe UI Black", "Arial Black", sans-serif; --radius: 12px;
+}
+body[data-theme="Flourescent"] {
+  --bg1: #0B0A12; --bg2: #1A0B2E; --ink: #F4F4F8; --card: #12101C; --line: #FF2BD6;
+  --a1: #FF2BD6; --a2: #39FF14; --a3: #00F0FF; --a4: #FFF01F; --a5: #FF6A00; --a6: #B026FF;
+  --font: "Segoe UI Semibold", "Segoe UI", sans-serif; --head: "Arial Black", sans-serif;
+  --shadow: 0 0 14px rgba(255,43,214,.55), 0 0 32px rgba(0,240,255,.25);
+}
+body[data-theme="Friday"] {
+  --bg1: #3C096C; --bg2: #7B2CBF; --ink: #FFFFFF; --card: #240046; --line: #FFD60A;
+  --a1: #FF4D6D; --a2: #FF9F1C; --a3: #FFD60A; --a4: #80FFDB; --a5: #4CC9F0; --a6: #F72585;
+  --head: "Arial Black", "Comic Sans MS", sans-serif;
+}
+body[data-theme="Monday"] {
+  --bg1: #EEECE7; --bg2: #DAD6CE; --ink: #5E5E5E; --card: #F7F5F1; --line: #7D7A74;
+  --a1: #A7A39B; --a2: #9AA3AB; --a3: #B0A898; --a4: #8C9AA6; --a5: #C9C5BC; --a6: #B8B2A6;
+  --font: "Segoe UI", sans-serif; --head: Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font); color: var(--ink); line-height: 1.55;
+  background: radial-gradient(circle at 10% 0%, var(--bg2), transparent 55%), linear-gradient(160deg, var(--bg1), var(--bg2));
+  background-attachment: fixed; transition: background .6s, color .4s;
+}
+body[data-theme="Monday"] main { filter: saturate(.6); }
+a { color: var(--a1); font-weight: bold; }
+body[data-theme="Business"] a { color: var(--a2); }
+code, pre, kbd { font-family: Consolas, "Cascadia Code", monospace; }
+code { background: rgba(127,127,127,.16); padding: 1px 6px; border-radius: 6px; }
+kbd { border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 6px; padding: 0 6px; background: var(--card); }
+main { max-width: 1120px; margin: 0 auto; padding: 0 22px 120px; }
+section { margin: 70px 0; scroll-margin-top: 20px; }
+h2 {
+  font-family: var(--head); font-size: 2.2rem; margin: 0 0 14px; display: inline-block; position: relative;
+  color: var(--ink); text-shadow: 3px 3px 0 var(--a3);
+}
+h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 8px; border-radius: 8px;
+  background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3), var(--a4), var(--a5)); }
+h3 { font-family: var(--head); margin: 10px 0 6px; }
+.card {
+  background: var(--card); border: 3px solid var(--line); border-radius: var(--radius); padding: 18px 22px;
+  box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.3,1.6,.5,1);
+}
+.card:hover { transform: translateY(-4px) rotate(-.4deg); }
+.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.lead { font-size: 1.15rem; }
+.pill { display: inline-block; padding: 2px 12px; border-radius: 99px; border: 2px solid var(--line); background: var(--a4); color: #222; font-weight: bold; font-size: .85rem; margin: 2px; }
+
+/* ---------- hero with nested-outline JENNIFER ---------- */
+header.hero { text-align: center; padding: 56px 16px 18px; position: relative; overflow: hidden; }
+.logo { display: inline-flex; gap: .02em; font-family: "Arial Black", "Segoe UI Black", sans-serif; font-size: clamp(3rem, 11vw, 8.5rem); line-height: 1; user-select: none; }
+.logo span {
+  display: inline-block; color: var(--c); cursor: pointer;
+  -webkit-text-stroke: 3px #1d1d2b; paint-order: stroke fill;
+  text-shadow: 0 0 0 #fff, 3px 3px 0 #fff, 6px 6px 0 var(--o1), 9px 9px 0 var(--o2), 12px 12px 0 #1d1d2b;
+  animation: bob 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .14s);
+  transform-origin: 50% 90%;
+}
+.logo span:hover, .logo span.boing { animation: boing .6s cubic-bezier(.3,1.8,.5,1); }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(calc(var(--r) * 1deg)); } 50% { transform: translateY(-12px) rotate(calc(var(--r) * -1deg)); } }
+@keyframes boing { 0% { transform: scale(1); } 30% { transform: scale(1.35,.7); } 60% { transform: scale(.85,1.25) translateY(-20px); } 100% { transform: scale(1); } }
+.tagline { font-size: 1.35rem; margin: 18px 0 6px; font-weight: bold; }
+.hero .sub { max-width: 720px; margin: 0 auto; }
+.hero-buttons { margin-top: 22px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  font: bold 1.05rem var(--font); border: 3px solid var(--line); border-radius: 99px; padding: 10px 22px; cursor: pointer;
+  background: var(--a1); color: #fff; box-shadow: 0 5px 0 var(--line); transition: transform .12s, box-shadow .12s; text-decoration: none; display: inline-block;
+}
+.btn.alt { background: var(--a3); color: #222; }
+.btn.go { background: #2EC27E; } .btn.stop { background: #E5484D; }
+.btn:hover { transform: translateY(-2px) scale(1.04); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--line); }
+body[data-theme="Flourescent"] .btn { color: #0B0A12; box-shadow: 0 0 12px var(--a1); }
+
+/* ---------- floating blob menu ---------- */
+nav.blobs { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 50; display: flex; flex-direction: column; gap: 10px; }
+.blob {
+  --bc: var(--a1);
+  position: relative; width: 54px; height: 54px; border: 3px solid var(--line); background: var(--bc); color: #fff;
+  border-radius: 46% 54% 42% 58% / 55% 43% 57% 45%; display: grid; place-items: center; font-size: 1.45rem; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0,0,0,.25); text-decoration: none; animation: float 4s ease-in-out infinite, morph 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.6s); transition: transform .35s cubic-bezier(.3,1.8,.5,1), width .3s;
+}
+.blob:nth-child(6n+2) { --bc: var(--a2); } .blob:nth-child(6n+3) { --bc: var(--a3); } .blob:nth-child(6n+4) { --bc: var(--a5); }
+.blob:nth-child(6n+5) { --bc: var(--a6); } .blob:nth-child(6n) { --bc: var(--a4); }
+.blob:hover { transform: scale(1.22) rotate(-8deg); animation-play-state: paused; }
+.blob:active { transform: scale(.85, 1.15); }
+.blob.active { outline: 4px dashed var(--line); outline-offset: 3px; }
+.blob .lbl {
+  position: absolute; right: 66px; white-space: nowrap; background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: 14px;
+  padding: 3px 12px; font: bold .95rem var(--font); opacity: 0; transform: translateX(16px) scale(.6); transform-origin: right center; pointer-events: none;
+  transition: all .3s cubic-bezier(.3,1.8,.5,1); box-shadow: 0 4px 0 rgba(0,0,0,.15);
+}
+.blob:hover .lbl, .blob:focus-visible .lbl { opacity: 1; transform: none; }
+@keyframes float { 0%,100% { translate: 0 0; } 50% { translate: -6px -7px; } }
+@keyframes morph { 0%,100% { border-radius: 46% 54% 42% 58% / 55% 43% 57% 45%; } 50% { border-radius: 58% 42% 55% 45% / 42% 58% 42% 58%; } }
+.wiggle { animation: wiggle .5s ease-in-out !important; }
+@keyframes wiggle { 0%,100% { rotate: 0deg; } 25% { rotate: -14deg; } 75% { rotate: 14deg; } }
+.fan { display: none; }
+.flyout {
+  position: absolute; right: 66px; top: -6px; display: flex; gap: 6px; padding: 8px; background: var(--card); border: 3px solid var(--line); border-radius: 18px;
+  opacity: 0; transform: scale(.3) translateX(40px); transform-origin: right center; pointer-events: none; transition: all .35s cubic-bezier(.3,1.8,.5,1);
+}
+.flyout.open { opacity: 1; transform: none; pointer-events: auto; }
+.flyout button { border: 3px solid var(--line); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1rem; transition: transform .2s; }
+.flyout button:hover { transform: scale(1.25) rotate(10deg); }
+
+/* ---------- themes ---------- */
+.theme-card { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: center; margin-bottom: 26px; }
+.theme-card:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+.theme-card:nth-child(even) .shot { order: 2; }
+.shot { width: 100%; border-radius: 16px; border: 3px solid var(--line); cursor: zoom-in; background: #fff; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.shot:hover { transform: scale(1.02) rotate(.6deg); }
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.swatches i { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); display: inline-block; transition: transform .25s cubic-bezier(.3,1.8,.5,1); }
+.swatches i:hover { transform: scale(1.4) translateY(-4px); }
+.mood { font-style: italic; opacity: .9; }
+.gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.gallery figure { margin: 0; }
+.gallery figcaption { text-align: center; font-weight: bold; margin-top: 6px; }
+.tips { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+.tips img { max-height: 120px; border-radius: 10px; cursor: zoom-in; }
+
+/* ---------- how it works ---------- */
+.flow { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.step { flex: 1 1 170px; position: relative; text-align: center; }
+.step .num { width: 46px; height: 46px; margin: -38px auto 6px; border-radius: 50%; border: 3px solid var(--line); background: var(--a3); color: #222; display: grid; place-items: center; font: bold 1.3rem var(--head); }
+.step:nth-child(2) .num { background: var(--a1); } .step:nth-child(3) .num { background: var(--a2); } .step:nth-child(4) .num { background: var(--a5); } .step:nth-child(5) .num { background: var(--a6); }
+pre.code { background: #1E1E2E; color: #CDD6F4; border-radius: 14px; padding: 14px 18px; overflow: auto; border: 3px solid var(--line); font-size: .92rem; line-height: 1.45; }
+.k { color: #CBA6F7; } .s { color: #A6E3A1; } .v { color: #89DCEB; } .c { color: #7F849C; font-style: italic; } .f { color: #F9E2AF; } .p { color: #FAB387; }
+
+/* ---------- file table ---------- */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 3px solid var(--line); box-shadow: var(--shadow); }
+table.files { width: 100%; border-collapse: collapse; background: var(--card); min-width: 860px; }
+table.files th { position: sticky; top: 0; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a6)); color: #fff; text-align: left; padding: 12px; cursor: pointer; font-family: var(--head); text-shadow: 1px 1px 0 rgba(0,0,0,.35); white-space: nowrap; }
+table.files th:hover { filter: brightness(1.1); }
+table.files td { padding: 10px 12px; border-top: 2px dashed rgba(127,127,127,.35); vertical-align: top; }
+table.files tr { transition: background .2s, transform .2s; }
+table.files tbody tr:hover { background: rgba(127,127,127,.12); }
+table.files td:first-child { font-family: Consolas, monospace; font-weight: bold; }
+table.files td:first-child small { display: block; font-weight: normal; opacity: .75; }
+.type { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: .78rem; font-weight: bold; color: #222; border: 2px solid rgba(0,0,0,.35); }
+.t-code { background: #A6E3A1; } .t-mod { background: #89DCEB; } .t-doc { background: #F9E2AF; } .t-cfg { background: #F5C2E7; } .t-art { background: #FAB387; } .t-gen { background: #CBA6F7; }
+.num-col { text-align: right; white-space: nowrap; font-family: Consolas, monospace; }
+.meter { white-space: nowrap; font-weight: bold; }
+.fun { color: #E64553; } .int { color: #1E66F5; } .bor { color: #8C8FA1; }
+body[data-theme="Flourescent"] .int, body[data-theme="Friday"] .int { color: #89DCEB; }
+
+/* ---------- troubleshooting ---------- */
+details { background: var(--card); border: 3px solid var(--line); border-radius: 18px; margin: 12px 0; box-shadow: 0 5px 0 rgba(0,0,0,.12); overflow: hidden; }
+summary { cursor: pointer; padding: 14px 18px; font: bold 1.12rem var(--head); list-style: none; display: flex; align-items: center; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--a3); color: #222; border: 3px solid var(--line); transition: transform .35s cubic-bezier(.3,1.8,.5,1); }
+details[open] summary::before { content: "-"; transform: rotate(180deg); background: var(--a1); }
+details > div { padding: 0 20px 16px; animation: drop .35s ease-out; }
+@keyframes drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+table.plain { border-collapse: collapse; width: 100%; margin: 8px 0; }
+table.plain td, table.plain th { border: 2px solid rgba(127,127,127,.35); padding: 6px 10px; text-align: left; vertical-align: top; }
+table.plain th { background: rgba(127,127,127,.15); }
+.callout { border-left: 8px solid var(--a3); padding: 8px 14px; background: rgba(127,127,127,.1); border-radius: 0 12px 12px 0; margin: 10px 0; }
+
+/* ---------- lightbox, toast, confetti ---------- */
+#lightbox { position: fixed; inset: 0; background: rgba(10,10,20,.82); display: none; place-items: center; z-index: 100; cursor: zoom-out; padding: 20px; }
+#lightbox.open { display: grid; animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+#lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 18px; border: 4px solid #fff; }
+#lightbox p { color: #fff; text-align: center; font-weight: bold; }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+#toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(140px); background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: 99px; padding: 8px 20px; font-weight: bold; z-index: 90; transition: transform .45s cubic-bezier(.3,1.8,.5,1); box-shadow: var(--shadow); }
+#toast.show { transform: translateX(-50%) translateY(0); }
+.confetti { position: fixed; top: -20px; width: 10px; height: 16px; z-index: 80; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+.zzz { position: fixed; z-index: 80; pointer-events: none; font: bold 2rem Georgia, serif; color: #7D7A74; animation: zz 3s ease-out forwards; }
+@keyframes zz { to { transform: translate(60px, -160px) scale(1.8); opacity: 0; } }
+.sparkle { position: fixed; z-index: 80; pointer-events: none; width: 10px; height: 10px; border-radius: 50%; animation: spark .6s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+footer { text-align: center; padding: 30px; opacity: .85; }
+
+@media (max-width: 760px) {
+  .theme-card, .theme-card:nth-child(even) { grid-template-columns: 1fr; }
+  .theme-card:nth-child(even) .shot { order: 0; }
+  nav.blobs { top: auto; bottom: 18px; transform: none; }
+  nav.blobs .blob:not(.fan) { position: absolute; right: 0; bottom: 0; opacity: 0; pointer-events: none; transform: scale(.2); }
+  nav.blobs.open .blob:not(.fan) { opacity: 1; pointer-events: auto; transform: translateY(calc((var(--i) + 1) * -64px)); }
+  .fan { display: grid; }
+  .blob .lbl { opacity: 1; transform: none; font-size: .8rem; }
+  nav.blobs:not(.open) .blob .lbl { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body data-theme="Chillax">
+
+<nav class="blobs" id="menu" aria-label="Section menu">
+  <a class="blob" style="--i:0" href="#top" data-snd="boop"><span aria-hidden="true">&#x1F3E0;</span><span class="lbl">Top</span></a>
+  <a class="blob" style="--i:1" href="#quick" data-snd="boop"><span aria-hidden="true">&#x1F680;</span><span class="lbl">Quick start</span></a>
+  <a class="blob" style="--i:2" href="#how" data-snd="boop"><span aria-hidden="true">&#x2699;&#xFE0F;</span><span class="lbl">How it works</span></a>
+  <a class="blob" style="--i:3" href="#themes" data-snd="boop"><span aria-hidden="true">&#x1F3A8;</span><span class="lbl">Themes</span></a>
+  <a class="blob" style="--i:4" href="#gallery" data-snd="boop"><span aria-hidden="true">&#x1F4F8;</span><span class="lbl">Screenshots</span></a>
+  <a class="blob" style="--i:5" href="#sounds" data-snd="boop"><span aria-hidden="true">&#x1F3B5;</span><span class="lbl">Sounds</span></a>
+  <a class="blob" style="--i:6" href="#plugins" data-snd="boop"><span aria-hidden="true">&#x1F9E9;</span><span class="lbl">Plugins</span></a>
+  <a class="blob" style="--i:7" href="#files" data-snd="boop"><span aria-hidden="true">&#x1F4C1;</span><span class="lbl">File table</span></a>
+  <a class="blob" style="--i:8" href="#trouble" data-snd="boop"><span aria-hidden="true">&#x1F6DF;</span><span class="lbl">Troubleshooting</span></a>
+  <div class="blob" style="--i:9" id="themeBlob" role="button" tabindex="0" aria-haspopup="true"><span aria-hidden="true">&#x1F308;</span><span class="lbl">Theme this page</span>
+    <span class="flyout" id="flyout">
+      <button type="button" data-theme="Business" title="Business" style="background:#2F5D8A"></button>
+      <button type="button" data-theme="Flourescent" title="Flourescent" style="background:#FF2BD6"></button>
+      <button type="button" data-theme="Chillax" title="Chillax" style="background:#7FD1C7"></button>
+      <button type="button" data-theme="Friday" title="Friday" style="background:#FFD60A"></button>
+      <button type="button" data-theme="Monday" title="Monday" style="background:#A7A39B"></button>
+    </span>
+  </div>
+  <button class="blob" style="--i:10" id="muteBlob" type="button"><span aria-hidden="true" id="muteIcon">&#x1F50A;</span><span class="lbl" id="muteLbl">Sounds on</span></button>
+  <button class="blob fan" id="fanBlob" type="button" aria-label="Open menu"><span aria-hidden="true">&#x2728;</span></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="logo" id="logo" aria-label="JENNIFER"></div>
+  <p class="tagline" id="tagline">No rush. Seriously.</p>
+  <p class="sub">Welcome to <b>Jennifer's Funbench</b>: a cartoonish, borderless WPF workbench written entirely in PowerShell.
+    Five moods, real themed mouse cursors, screen tips, synthesized sounds, and a pluggable work area that starts with the
+    <b>OneDrive Warrior</b>. Click the letters. Hover the blobs on the right. Go on, nobody is watching.</p>
+  <div class="hero-buttons">
+    <a class="btn go" href="#quick" data-snd="go">GO! Start the fun</a>
+    <a class="btn alt" href="#themes" data-snd="ok">Meet the themes</a>
+    <a class="btn stop" href="#trouble" data-snd="stop">STOP! Something broke</a>
+  </div>
+</header>
+
+<main>
+
+<section id="quick">
+  <h2>Quick start</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Unzip it</h3><p>Right-click the zip, choose <b>Extract All...</b>, and open the extracted <code>Jennifer</code> folder.
+      Do not run anything from inside the zip preview: the <code>Modules</code> and <code>Cursors</code> folders would not come along.</p></div>
+    <div class="card"><h3>2. Double-click <code>Launch.bat</code></h3><p>Pick <kbd>1</kbd> for Windows PowerShell 5.1 (always installed),
+      <kbd>2</kbd> for PowerShell 7, <kbd>3</kbd> for your saved choice, or <kbd>4</kbd> to self-test both engines.</p></div>
+    <div class="card"><h3>3. Play</h3><p>Pick a theme in the top-left box, a work area at the top right, then press the big shelf buttons.
+      The cog opens Settings: cursors, effects, screen tips and sound.</p></div>
+  </div>
+  <p>Prefer a terminal? From the <code>Jennifer</code> folder:</p>
+<pre class="code"><span class="c"># Windows PowerShell 5.1 or PowerShell 7 - the script relaunches itself in the engine you ask for</span>
+<span class="f">powershell</span> <span class="p">-NoProfile -STA -ExecutionPolicy</span> Bypass <span class="p">-File</span> <span class="s">.\Jennifers.Funbench.ps1</span> <span class="p">-Engine</span> Desktop
+<span class="f">pwsh</span> <span class="p">-NoProfile -ExecutionPolicy</span> Bypass <span class="p">-File</span> <span class="s">.\Jennifers.Funbench.ps1</span> <span class="p">-Engine</span> Core <span class="p">-Theme</span> Friday
+
+<span class="c"># Silence everything for one session (settings stay as they are)</span>
+<span class="f">.\Jennifers.Funbench.ps1</span> <span class="p">-Mute</span>
+
+<span class="c"># Self-test: builds the window, cycles every theme / view / button / sound, exits 0 (pass) or 1 (fail)</span>
+<span class="f">pwsh</span> <span class="p">-NoProfile -ExecutionPolicy</span> Bypass <span class="p">-File</span> <span class="s">.\Jennifers.Funbench.ps1</span> <span class="p">-SelfTest -SnapshotDir</span> <span class="s">.\docs\img</span></pre>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="lead">One PowerShell script builds the whole window from XAML, then lets themes, plugins and sounds do the decorating.</p>
+  <div class="flow" style="margin-top:40px">
+    <div class="card step"><div class="num">1</div><h3>Launch</h3><p><code>Launch.bat</code> or the command line starts the script with
+      <code>-STA</code> (WPF needs a single-threaded apartment). <code>-Engine</code> relaunches it in 5.1 or 7 if needed.</p></div>
+    <div class="card step"><div class="num">2</div><h3>Window</h3><p>A transparent, borderless WPF window: a rounded body, plus the word
+      JENNIFER drawn as nested outlines that sticks out over the top edge. Drag it anywhere, resize from the corner grip.</p></div>
+    <div class="card step"><div class="num">3</div><h3>Theme</h3><p>Each theme swaps colors, fonts, the logo badge, button shapes,
+      generated <code>.cur</code> cursors, background effects, screen tip style and the whole sound set.</p></div>
+    <div class="card step"><div class="num">4</div><h3>Work area</h3><p>Modules in <code>.\Modules\&lt;Name&gt;\</code> supply the middle
+      content and drive the shelf buttons (OK, GO, STOP, Analyze, Visualize, four slots). First up: OneDrive Warrior.</p></div>
+    <div class="card step"><div class="num">5</div><h3>Remember</h3><p>Your theme, engine, window spot, sound and plugin options go into
+      <code>Funbench.settings.json</code>. Delete it to start fresh.</p></div>
+  </div>
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><h3>&#x1F5B1;&#xFE0F; Themed cursors</h3><p>Arrow, hand and wait cursors are painted per theme and saved as real
+      <code>.cur</code> files under <code>.\Cursors\&lt;Theme&gt;\</code>. Cursor mode can also be <b>Overlay</b> or plain <b>System</b>.</p></div>
+    <div class="card"><h3>&#x1F4AC; Screen tips</h3><p>Hover almost anything for a rounded, theme-colored help bubble with a bigger font.
+      Turn them off in Settings if you already know everything.</p></div>
+    <div class="card"><h3>&#x1F6E1;&#xFE0F; OneDrive Warrior</h3><p>Scans a folder (your OneDrive by default) for big files, old files,
+      duplicates and cloud-only items. Views: Dashboard, Cleanup, Cartoon battle and Microsoft Graph.</p></div>
+  </div>
+</section>
+
+<section id="themes">
+  <h2>The five moods</h2>
+  <p class="lead">Every theme has its own palette, cursors, button shapes and sounds. Press <b>Hear it</b> for a taste, or <b>Theme this page</b> to repaint this guide.</p>
+  <div id="themeCards"></div>
+</section>
+
+<section id="gallery">
+  <h2>Screenshots</h2>
+  <p>All pictures were taken by the app itself during <code>-SelfTest -SnapshotDir .\docs\img</code>. Click to zoom.</p>
+  <div class="gallery">
+    <figure><img class="shot" loading="lazy" src="docs/img/view_OneDriveWarrior_Dashboard.png" alt="OneDrive Warrior dashboard"><figcaption>OneDrive Warrior: Dashboard</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="docs/img/view_OneDriveWarrior_Cleanup.png" alt="OneDrive Warrior cleanup list"><figcaption>Cleanup list</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="docs/img/view_OneDriveWarrior_Cartoon.png" alt="OneDrive Warrior cartoon battle"><figcaption>Cartoon battle</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="docs/img/view_OneDriveWarrior_GraphAPI.png" alt="OneDrive Warrior Microsoft Graph view"><figcaption>Microsoft Graph view</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="docs/img/view__Template_Hello.png" alt="Template plugin hello view"><figcaption>_Template plugin: Hello</figcaption></figure>
+    <figure><img class="shot" loading="lazy" src="docs/img/settings_sound.png" alt="Settings panel with sound options"><figcaption>Settings: sound section</figcaption></figure>
+  </div>
+  <h3 style="margin-top:26px">Screen tips in every theme</h3>
+  <div class="tips">
+    <img src="docs/img/tip_Business.png" alt="Business screen tip" class="shot">
+    <img src="docs/img/tip_Flourescent.png" alt="Flourescent screen tip" class="shot">
+    <img src="docs/img/tip_Chillax.png" alt="Chillax screen tip" class="shot">
+    <img src="docs/img/tip_Friday.png" alt="Friday screen tip" class="shot">
+    <img src="docs/img/tip_Monday.png" alt="Monday screen tip" class="shot">
+  </div>
+</section>
+
+<section id="sounds">
+  <h2>Sounds</h2>
+  <p class="lead">The app ships with <b>zero</b> audio files. A tiny C# synthesizer inside the script composes every sound from
+    note recipes the first time a theme is used, and caches them as WAV files under <code>.\Sounds\&lt;Theme&gt;\</code>.</p>
+  <div class="grid">
+    <div class="card"><h3>&#x1F5B1;&#xFE0F; Click sounds <span class="pill">on</span></h3><p>Every button click boops in the theme's voice.
+      GO, STOP and OK have their own jingles, errors get a grumpy one, and switching themes plays a little fanfare.</p></div>
+    <div class="card"><h3>&#x1F3B6; Background music <span class="pill">off</span></h3><p>A short looping tune per theme:
+      elevator jazz, synthwave, chill pads, a party beat, or a very sleepy drone.</p></div>
+    <div class="card"><h3>&#x1F3B2; Random ambient <span class="pill">off</span></h3><p>Every 8 to 40 seconds: keyboard taps, laser pews,
+      wind chimes, air horns and cheers, or a Monday yawn, snore and coffee slurp.</p></div>
+    <div class="card"><h3>&#x1F39A;&#xFE0F; Your control</h3><p>Settings &gt; Sound has toggles, <b>Effects</b> and <b>Music</b> volume sliders and a
+      <b>Test sound</b> button. Changes apply immediately. <code>-Mute</code> silences one session.</p></div>
+  </div>
+  <p>This page makes noise too (with the Web Audio API, no files). Use the speaker blob to mute it; your choice is remembered.</p>
+</section>
+
+<section id="plugins">
+  <h2>Write your own work area</h2>
+  <p>Copy <code>Modules\_Template</code> to <code>Modules\MyThing</code>, rename the <code>.psm1</code>, and edit two functions:</p>
+<pre class="code"><span class="k">function</span> <span class="f">Get-FunbenchPlugin</span> {
+    @{ Name = <span class="s">'MyThing'</span>; DisplayName = <span class="s">'My Thing'</span>; Views = @(<span class="s">'Main'</span>); DefaultView = <span class="s">'Main'</span>
+       Settings = @(@{ Name = <span class="s">'Greeting'</span>; Label = <span class="s">'Greeting'</span>; Type = <span class="s">'String'</span>; Default = <span class="s">'Hi!'</span> }) }
+}
+<span class="k">function</span> <span class="f">New-FunbenchContent</span> {
+    <span class="k">param</span>([hashtable]<span class="v">$Context</span>)
+    <span class="v">$script:Tb</span> = <span class="f">New-Object</span> System.Windows.Controls.TextBlock      <span class="c"># keep state in $script: (module scope)</span>
+    <span class="v">$script:Tb</span>.Text = <span class="v">$Context</span>.Settings.Greeting
+    <span class="v">$Context</span>.Actions.Go = { <span class="v">$script:Tb</span>.Text += <span class="s">' GO!'</span> }      <span class="c"># drives the GO shelf button (and its jingle)</span>
+    <span class="v">$Context</span>.Labels[<span class="s">'Go.Tip'</span>] = <span class="s">'Adds a GO to the greeting.'</span>   <span class="c"># screen tip for the shelf button</span>
+    <span class="k">return</span> <span class="v">$script:Tb</span>
+}
+<span class="f">Export-ModuleMember</span> <span class="p">-Function</span> Get-FunbenchPlugin, New-FunbenchContent</pre>
+  <p>The new module shows up in the <b>Work area</b> box on the next start. See <code>README.md</code> for the full contract (theme brushes, views, async jobs, logging).</p>
+</section>
+
+<section id="files">
+  <h2>What is in the box</h2>
+  <p>Click a column header to sort. The <b>Fun meter</b> is completely scientific.</p>
+  <div class="table-wrap">
+  <table class="files" id="fileTable">
+    <thead><tr><th data-k="0">File / relative path</th><th data-k="1">Purpose / type</th><th data-k="2" data-num="1">Size / lines</th><th data-k="3">Fun notes</th><th data-k="4">Fun meter</th></tr></thead>
+    <tbody>
+      <tr><td>Jennifers.Funbench.ps1<small>.\</small></td><td><span class="type t-code">PowerShell script</span><br>The whole app: XAML, themes, cursors, effects, screen tips, sound synth, plugin host, self-test.</td><td class="num-col" data-v="159650">155.9 KB<br>2,757 lines</td><td>Paints its own mouse cursors, composes its own music, and photographs itself for these docs. Also contains a C# synthesizer hiding in a string.</td><td class="meter fun">&#x2B50;&#x2B50;&#x2B50;&#x2B50;&#x2B50; FUN</td></tr>
+      <tr><td>OneDriveWarrior.psm1<small>.\Modules\OneDriveWarrior\</small></td><td><span class="type t-mod">Plugin module</span><br>Default work area: scan, clean up, cartoon battle, Microsoft Graph.</td><td class="num-col" data-v="63906">62.4 KB<br>1,070 lines</td><td>Turns your 2 GB of forgotten videos into monsters with HP bars. Your duplicates have never been so dramatic.</td><td class="meter fun">&#x2B50;&#x2B50;&#x2B50;&#x2B50;&#x2B50; FUN</td></tr>
+      <tr><td>OneDriveWarrior.psd1<small>.\Modules\OneDriveWarrior\</small></td><td><span class="type t-cfg">Module manifest</span><br>Version and exports for the plugin.</td><td class="num-col" data-v="507">507 bytes<br>12 lines</td><td>A hashtable that only exists to say "yes, this is a module". Very responsible.</td><td class="meter bor">&#x2B50; boring</td></tr>
+      <tr><td>_Template.psm1<small>.\Modules\_Template\</small></td><td><span class="type t-mod">Plugin starter</span><br>Minimal Hello / Counter work area to copy.</td><td class="num-col" data-v="4137">4.0 KB<br>73 lines</td><td>The blank canvas. Small enough to read with one coffee, which is about all you get on Monday.</td><td class="meter int">&#x2B50;&#x2B50;&#x2B50; interesting</td></tr>
+      <tr><td>Launch.bat<small>.\</small></td><td><span class="type t-code">Batch launcher</span><br>Menu: 5.1, 7, saved engine, self-test.</td><td class="num-col" data-v="1452">1.4 KB<br>46 lines</td><td>Retro ASCII menu energy. Saves you from typing <code>-ExecutionPolicy Bypass</code> ever again.</td><td class="meter int">&#x2B50;&#x2B50;&#x2B50; interesting</td></tr>
+      <tr><td>Launch.cmd<small>.\</small></td><td><span class="type t-code">Batch shim</span><br>Calls Launch.bat.</td><td class="num-col" data-v="38">38 bytes<br>2 lines</td><td>The smallest file in the box. It has one job and it does it.</td><td class="meter bor">&#x2B50; boring</td></tr>
+      <tr><td>StartTheFunHere.html<small>.\</small></td><td><span class="type t-doc">Guide</span><br>This page.</td><td class="num-col" data-v="66106">64.6 KB<br>802 lines</td><td>Wobbly blob menu, confetti, a Monday yawn and a sortable table that is describing itself right now.</td><td class="meter fun">&#x2B50;&#x2B50;&#x2B50;&#x2B50; fun</td></tr>
+      <tr><td>README.md<small>.\</small></td><td><span class="type t-doc">Documentation</span><br>Parameters, settings, plugin contract, tips, sounds.</td><td class="num-col" data-v="9892">9.7 KB<br>145 lines</td><td>The grown-up version of this page. Fewer blobs, more facts.</td><td class="meter int">&#x2B50;&#x2B50; useful</td></tr>
+      <tr><td>Funbench.settings.json<small>.\</small></td><td><span class="type t-cfg">Settings</span><br>Theme, engine, window, sound, plugin options.</td><td class="num-col" data-v="562">562 bytes<br>20 lines</td><td>Remembers your choices. Delete it and Jennifer forgets everything, like a Monday.</td><td class="meter bor">&#x2B50; boring</td></tr>
+      <tr><td>Jennifer.Prompts.md<small>.\</small></td><td><span class="type t-doc">Notes</span><br>The prompts that shaped the app.</td><td class="num-col" data-v="3163">3.1 KB<br>144 lines</td><td>The origin story. Read it to see how "make it cartoonish" became 2,700 lines.</td><td class="meter int">&#x2B50;&#x2B50;&#x2B50; interesting</td></tr>
+      <tr><td>Jennifer.Chat.md<small>.\</small></td><td><span class="type t-doc">Notes</span><br>Saved chat answers.</td><td class="num-col" data-v="1406">1.4 KB<br>34 lines</td><td>A tiny diary entry about running .cmd files.</td><td class="meter bor">&#x2B50;&#x2B50; meh</td></tr>
+      <tr><td>*.cur (15 files)<small>.\Cursors\&lt;Theme&gt;\</small></td><td><span class="type t-gen">Generated cursors</span><br>arrow, hand and wait per theme.</td><td class="num-col" data-v="64290">62.8 KB<br>15 files</td><td>Real Windows cursors painted by WPF at startup. Friday's arrow is wearing a party hat. Probably.</td><td class="meter fun">&#x2B50;&#x2B50;&#x2B50;&#x2B50; fun</td></tr>
+      <tr><td>*.wav<small>.\Sounds\&lt;Theme&gt;\</small></td><td><span class="type t-gen">Generated sounds</span><br>Clicks, jingles, music loop, ambient.</td><td class="num-col" data-v="4748175">4.5 MB<br>62 files</td><td>Composed from note recipes like <code>"C5 sqr 0.3"</code>. Safe to delete: they come back on the next run.</td><td class="meter fun">&#x2B50;&#x2B50;&#x2B50;&#x2B50;&#x2B50; FUN</td></tr>
+      <tr><td>*.png<small>.\docs\img\</small></td><td><span class="type t-art">Screenshots</span><br>Used by this page.</td><td class="num-col" data-v="2667708">2.5 MB<br>18 files</td><td>Selfies. The app takes them itself during the self-test, no human hands involved.</td><td class="meter int">&#x2B50;&#x2B50;&#x2B50; interesting</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="trouble">
+  <h2>Troubleshooting</h2>
+  <p class="lead">Something did not start, flashed and vanished, or stayed silent? Open the matching bubble.</p>
+
+  <details open><summary>Unzipping the right way</summary><div>
+    <ol>
+      <li><b>Unblock first (optional but nice):</b> right-click the downloaded <code>.zip</code> &gt; <b>Properties</b> &gt; tick <b>Unblock</b> &gt; OK.
+        Files downloaded from the internet carry a hidden "Mark of the Web" tag; unblocking the zip before extracting removes it from every file inside.</li>
+      <li><b>Extract All...</b> to a normal folder such as <code>C:\Tools\Jennifer</code> or your Documents. Double-clicking files inside the zip runs them from a temp folder without their <code>Modules</code> and <code>Cursors</code> neighbours.</li>
+      <li>Already extracted? Unblock everything from PowerShell:
+<pre class="code"><span class="f">Get-ChildItem</span> <span class="s">C:\Tools\Jennifer</span> <span class="p">-Recurse</span> | <span class="f">Unblock-File</span></pre></li>
+      <li>Avoid very deep paths (over 260 characters) and read-only places like <code>C:\Program Files</code>. If the folder is read-only, sounds are cached in <code>%LOCALAPPDATA%\JennifersFunbench\Sounds</code> instead.</li>
+    </ol>
+  </div></details>
+
+  <details><summary>Running PowerShell scripts (and why double-clicking a .ps1 opens Notepad)</summary><div>
+    <p>Windows deliberately opens <code>.ps1</code> files in an editor when you double-click them. Your options:</p>
+    <table class="plain">
+      <tr><th>Way</th><th>What happens</th></tr>
+      <tr><td>Double-click <code>Launch.bat</code></td><td>Best choice. Runs with <code>-ExecutionPolicy Bypass -STA</code> and shows a menu. The console stays open if something fails.</td></tr>
+      <tr><td>Right-click <code>.ps1</code> &gt; <b>Run with PowerShell</b></td><td>Uses Windows PowerShell 5.1. The console closes as soon as the script ends, so errors are easy to miss.</td></tr>
+      <tr><td>From a terminal</td><td><code>cd</code> to the folder, then <code>.\Jennifers.Funbench.ps1</code>. The <code>.\</code> is required: PowerShell never runs scripts from the current folder by bare name (a safety feature).</td></tr>
+      <tr><td>From cmd.exe</td><td><code>powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Tools\Jennifer\Jennifers.Funbench.ps1"</code></td></tr>
+    </table>
+    <div class="callout">The console window behind the app is its host. Closing that console closes Jennifer too. When the script relaunches itself in another engine, the extra console is hidden.</div>
+  </div></details>
+
+  <details><summary>Execution Policy, Bypass and friends</summary><div>
+    <p>The execution policy is a safety belt that stops scripts from running by accident. It is <b>not</b> a security boundary: anyone can still paste the code into a console. Defaults: <b>Restricted</b> on Windows client editions (no scripts at all) and <b>RemoteSigned</b> on Windows Server.</p>
+<pre class="code"><span class="c"># See every scope; the first non-Undefined one from the top wins</span>
+<span class="f">Get-ExecutionPolicy</span> <span class="p">-List</span>
+
+<span class="c"># Just this one run (what Launch.bat does). Nothing is changed permanently.</span>
+<span class="f">powershell</span> <span class="p">-ExecutionPolicy</span> Bypass <span class="p">-File</span> <span class="s">.\Jennifers.Funbench.ps1</span>
+
+<span class="c"># Just this console window</span>
+<span class="f">Set-ExecutionPolicy</span> <span class="p">-Scope</span> Process <span class="p">-ExecutionPolicy</span> Bypass
+
+<span class="c"># Permanently for your user account (no admin needed). Local scripts run; downloaded ones must be unblocked or signed.</span>
+<span class="f">Set-ExecutionPolicy</span> <span class="p">-Scope</span> CurrentUser <span class="p">-ExecutionPolicy</span> RemoteSigned</pre>
+    <table class="plain">
+      <tr><th>Policy</th><th>Meaning</th></tr>
+      <tr><td>Restricted</td><td>No scripts. Interactive commands only.</td></tr>
+      <tr><td>AllSigned</td><td>Only scripts signed by a trusted publisher.</td></tr>
+      <tr><td>RemoteSigned</td><td>Local scripts run; files with the Mark of the Web need a signature or <code>Unblock-File</code>.</td></tr>
+      <tr><td>Unrestricted</td><td>Everything runs; downloaded scripts prompt first.</td></tr>
+      <tr><td>Bypass</td><td>Nothing is blocked, no prompts. Meant for one-off runs and tools that host PowerShell.</td></tr>
+    </table>
+    <p><b>Scopes</b>, strongest first: <code>MachinePolicy</code> and <code>UserPolicy</code> (Group Policy), <code>Process</code>, <code>CurrentUser</code>, <code>LocalMachine</code>.
+      If your company sets a policy through Group Policy, it beats <code>-ExecutionPolicy Bypass</code> and <code>Set-ExecutionPolicy</code>; ask your IT team.</p>
+    <p><b>Two engines, two settings:</b> Windows PowerShell 5.1 and PowerShell 7 keep separate execution policies. Setting one does not change the other.</p>
+  </div></details>
+
+  <details><summary>Common error messages</summary><div>
+    <table class="plain">
+      <tr><th>You see</th><th>Do this</th></tr>
+      <tr><td><i>... cannot be loaded because running scripts is disabled on this system</i></td><td>Execution policy. Use <code>Launch.bat</code> or <code>-ExecutionPolicy Bypass</code> (see above).</td></tr>
+      <tr><td><i>... is not digitally signed. You cannot run this script on the current system.</i></td><td>RemoteSigned plus Mark of the Web. Run <code>Unblock-File</code> on the folder.</td></tr>
+      <tr><td><i>The term 'Jennifers.Funbench.ps1' is not recognized ...</i></td><td>Prefix with <code>.\</code> and make sure you are in the right folder (<code>Get-Location</code>).</td></tr>
+      <tr><td><i>The term 'pwsh' is not recognized ...</i></td><td>PowerShell 7 is not installed. Use option 1 in Launch.bat, or install 7 (see Versions).</td></tr>
+      <tr><td><i>The calling thread must be STA ...</i></td><td>Add <code>-STA</code>. Windows PowerShell 5.1 and PowerShell 7 on Windows are STA by default; some hosts are not.</td></tr>
+      <tr><td><i>Exception calling "Load" ... XamlParseException</i></td><td>A file got changed or saved with odd encoding. Re-extract the zip; keep the script ASCII if you edit it.</td></tr>
+      <tr><td>Window never appears, no error</td><td>It may be off-screen from a saved position on a missing monitor. Delete <code>Funbench.settings.json</code>.</td></tr>
+      <tr><td>Work area box is empty</td><td>The <code>Modules</code> folder is missing: you ran it from inside the zip. Extract All.</td></tr>
+    </table>
+  </div></details>
+
+  <details><summary>Capturing errors when the window flashes and disappears</summary><div>
+    <ol>
+      <li><b>Run it from an open terminal</b> so the output stays put: open Windows Terminal, <code>cd</code> to the folder, run the script.</li>
+      <li><b>Keep the console open</b> after the script ends:
+<pre class="code"><span class="f">powershell</span> <span class="p">-NoExit -NoProfile -ExecutionPolicy</span> Bypass <span class="p">-File</span> <span class="s">.\Jennifers.Funbench.ps1</span></pre></li>
+      <li><b>Record everything</b> to a log file:
+<pre class="code"><span class="f">Start-Transcript</span> <span class="p">-Path</span> <span class="s">"$env:TEMP\funbench.log"</span>
+<span class="f">.\Jennifers.Funbench.ps1</span> <span class="p">-NoRelaunch</span>
+<span class="f">Stop-Transcript</span>
+<span class="f">notepad</span> <span class="s">"$env:TEMP\funbench.log"</span></pre></li>
+      <li><b>Capture all output streams</b> (errors, warnings, verbose) into one file and the screen:
+<pre class="code"><span class="f">.\Jennifers.Funbench.ps1</span> <span class="p">-NoRelaunch</span> *&gt;&amp;1 | <span class="f">Tee-Object</span> <span class="p">-FilePath</span> <span class="s">.\run.log</span></pre></li>
+      <li><b>Inspect the last error</b> in detail:
+<pre class="code"><span class="v">$Error</span>[0] | <span class="f">Format-List</span> * <span class="p">-Force</span>   <span class="c"># everything, including the inner exception</span>
+<span class="v">$Error</span>[0].ScriptStackTrace          <span class="c"># which line of which function</span>
+<span class="f">Get-Error</span>                          <span class="c"># PowerShell 7 only: a pretty, complete error report</span></pre></li>
+      <li><b>Exit codes:</b> the self-test exits <code>0</code> on success and <code>1</code> on failure. Check with <code>$LASTEXITCODE</code> in PowerShell or <code>echo %ERRORLEVEL%</code> in cmd.</li>
+      <li><b>In the app:</b> the log strip at the bottom shows INFO / WARN / ERROR lines, and errors play the theme's grumpy sound.</li>
+    </ol>
+    <div class="callout"><code>-NoRelaunch</code> keeps the script in the current console, so errors land in your transcript instead of a hidden relaunched process.</div>
+  </div></details>
+
+  <details><summary>PowerShell versions: 5.1 vs 7</summary><div>
+    <table class="plain">
+      <tr><th></th><th>Windows PowerShell 5.1</th><th>PowerShell 7.x</th></tr>
+      <tr><td>Program</td><td><code>powershell.exe</code></td><td><code>pwsh.exe</code></td></tr>
+      <tr><td>Comes with</td><td>Every Windows 10 / 11</td><td>Separate install, side by side with 5.1</td></tr>
+      <tr><td>Runtime</td><td>.NET Framework 4.x</td><td>Modern .NET</td></tr>
+      <tr><td>Status</td><td>Finished: security fixes only</td><td>Actively developed, faster, nicer errors</td></tr>
+      <tr><td>Funbench</td><td>Fully supported</td><td>Fully supported</td></tr>
+    </table>
+<pre class="code"><span class="v">$PSVersionTable</span>.PSVersion   <span class="c"># which one am I in?</span>
+<span class="f">winget</span> install <span class="p">--id</span> Microsoft.PowerShell <span class="p">--source</span> winget   <span class="c"># install or update PowerShell 7</span>
+<span class="f">.\Jennifers.Funbench.ps1</span> <span class="p">-Engine</span> Core      <span class="c"># relaunch in 7 (Desktop = 5.1, Auto = stay put)</span></pre>
+    <p>The <b>Engine</b> setting in Settings (or <code>Funbench.settings.json</code>) picks the default. The status bar shows the engine actually running.</p>
+  </div></details>
+
+  <details><summary>Terminal, console, ISE, VS Code: what is the difference?</summary><div>
+    <ul>
+      <li><b>PowerShell</b> is the engine (the shell). <b>A terminal</b> is the window that hosts it. Same engine, different windows.</li>
+      <li><b>Windows Terminal</b>: the modern host with tabs, profiles for PowerShell 5.1, 7 and cmd, and good fonts. Default on Windows 11. Install from the Microsoft Store or <code>winget install Microsoft.WindowsTerminal</code>.</li>
+      <li><b>Classic console</b> (conhost): the old black-and-blue window. Works fine.</li>
+      <li><b>PowerShell ISE</b>: an old editor for 5.1 only. It can run the app but is no longer developed; prefer VS Code.</li>
+      <li><b>VS Code + PowerShell extension</b>: great for editing and debugging (breakpoints in the script work). Run with <kbd>F5</kbd> or the integrated terminal.</li>
+    </ul>
+    <p>Jennifer's own window is WPF, so it looks the same whichever host started it.</p>
+  </div></details>
+
+  <details><summary>No sound?</summary><div>
+    <ul>
+      <li>Open Settings (cog) &gt; <b>Sound</b>: is <b>Click sounds</b> ticked and the volume above zero? Music and ambient are off by default.</li>
+      <li>Was the app started with <code>-Mute</code>? The Settings panel says so under the sliders.</li>
+      <li>Check the Windows volume mixer: the app appears as <i>Windows PowerShell</i> or <i>PowerShell 7</i>.</li>
+      <li><b>Windows N / KN editions</b> lack the media components that WPF uses for playback. Install the <b>Media Feature Pack</b> (Settings &gt; Apps &gt; Optional features).</li>
+      <li>Delete the <code>Sounds</code> folder to force the WAV files to be generated again.</li>
+      <li>This web page needs one click before it may play sound (browser rule), and respects the speaker blob.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>SmartScreen, antivirus and other gremlins</summary><div>
+    <ul>
+      <li><b>SmartScreen / "Windows protected your PC"</b> for <code>Launch.bat</code>: choose <b>More info</b> &gt; <b>Run anyway</b>, or unblock the zip before extracting.</li>
+      <li><b>Antivirus</b> can be suspicious of scripts that compile C# (<code>Add-Type</code>) or write files. Everything here is plain text you can read; allow the folder if needed.</li>
+      <li><b>Reset everything:</b> delete <code>Funbench.settings.json</code>, the <code>Sounds</code> folder and the <code>Cursors</code> folder. They are all recreated.</li>
+      <li><b>OneDrive Warrior is slow</b> on huge folders: pick a smaller <b>OneDrive folder</b> in Settings, or lower <b>Max items per list</b>. STOP cancels a scan.</li>
+      <li><b>Blurry on high DPI:</b> WPF scales automatically; if cursors look tiny, raise <b>Cursor size</b> in Settings.</li>
+    </ul>
+  </div></details>
+</section>
+
+</main>
+
+<footer>Made with PowerShell, WPF and an unreasonable amount of nested outlines. <a href="#top" data-snd="boop">Back to the top</a></footer>
+
+<div id="lightbox" role="dialog" aria-label="Screenshot"><div><img alt=""><p></p></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var THEMES = {
+    Business:    { tag: 'Quarterly fun, on budget.', mood: 'Calm navy and gold, crisp corners, elevator jazz. Clicks are polite little ticks.',
+                   pal: ['#1F3A5F','#2F5D8A','#4F86C6','#C9A227','#8A99AD','#2E7D32','#C62828','#6A4C93'], letters: ['#1F3A5F','#2F5D8A','#4F86C6','#C9A227'], o: ['#C9A227','#4F86C6'] },
+    Flourescent: { tag: 'Maximum glow. Minimum chill.', mood: 'Neon on black, glow everywhere, synthwave loop. Clicks go pew.',
+                   pal: ['#FF2BD6','#39FF14','#00F0FF','#FFF01F','#FF6A00','#B026FF','#FF3864','#F4F4F8'], letters: ['#FF2BD6','#39FF14','#00F0FF','#FFF01F'], o: ['#B026FF','#00F0FF'] },
+    Chillax:     { tag: 'No rush. Seriously.', mood: 'Pastel mint and lavender, soft pads, wind chimes. Clicks are tiny bubble bloops.',
+                   pal: ['#7FD1C7','#B8A9E3','#F7B7A3','#F3D9A4','#9AD0EC','#C5E3A5','#F2A7C3','#4FB3A8'], letters: ['#7FD1C7','#B8A9E3','#F7B7A3','#9AD0EC'], o: ['#F3D9A4','#F2A7C3'] },
+    Friday:      { tag: 'It is FRIDAY! Party mode engaged.', mood: 'Party purple, confetti, a 124 bpm beat, air horns and cheers. Clicks are cowbells. More cowbell.',
+                   pal: ['#FF4D6D','#FF9F1C','#FFD60A','#80FFDB','#4CC9F0','#7B2CBF','#F72585','#FFFFFF'], letters: ['#FF4D6D','#FF9F1C','#FFD60A','#4CC9F0'], o: ['#F72585','#80FFDB'] },
+    Monday:      { tag: 'Is it Friday yet? ...no.', mood: 'Fifty shades of beige, a slow drone, yawns, snores and coffee slurps. Clicks are sleepy thuds.',
+                   pal: ['#A7A39B','#9AA3AB','#B0A898','#8C9AA6','#C9C5BC','#7D7A74','#B8B2A6','#E0DDD6'], letters: ['#A7A39B','#9AA3AB','#B0A898','#8C9AA6'], o: ['#E0DDD6','#7D7A74'] }
+  };
+  var ORDER = ['Business', 'Flourescent', 'Chillax', 'Friday', 'Monday'];
+  var current = 'Chillax';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function store(k, v) { try { if (v === undefined) { return localStorage.getItem(k); } localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------------- Web Audio ---------------- */
+  var ctx = null, master = null, muted = store('funMute') === '1';
+  function audio() {
+    if (muted) { return null; }
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return null; }
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.35; master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') { ctx.resume(); }
+    return ctx;
+  }
+  function tone(f, dur, type, vol, at, f2, atk) {
+    var c = audio(); if (!c) { return; }
+    var t = c.currentTime + (at || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if (f2) { o.frequency.exponentialRampToValueAtTime(f2, t + dur); }
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.3, t + (atk || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function noise(dur, vol, at, cutoff, cutoff2, type) {
+    var c = audio(); if (!c) { return; }
+    var t = c.currentTime + (at || 0), len = Math.max(1, Math.floor(c.sampleRate * dur)), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
+    var s = c.createBufferSource(), flt = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = buf; flt.type = type || 'lowpass'; flt.frequency.setValueAtTime(cutoff || 2000, t);
+    if (cutoff2) { flt.frequency.exponentialRampToValueAtTime(cutoff2, t + dur); }
+    g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(flt); flt.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.05);
+  }
+  function notes(list, type, vol, step, dur) { list.forEach(function (f, i) { if (f) { tone(f, dur || step * 1.6, type, vol, i * step); } }); }
+
+  var SND = {
+    Business: {
+      click: function () { tone(1400, 0.05, 'triangle', 0.18); },
+      hover: function () { tone(2200, 0.03, 'sine', 0.05); },
+      go: function () { notes([523, 659, 784], 'triangle', 0.22, 0.08); },
+      stop: function () { notes([392, 330], 'triangle', 0.22, 0.1); },
+      ok: function () { notes([659, 988], 'sine', 0.22, 0.09); },
+      swoosh: function () { noise(0.25, 0.08, 0, 800, 3000, 'bandpass'); },
+      jingle: function () { notes([523, 659, 784, 988, 1047], 'triangle', 0.18, 0.11, 0.35); notes([262, 0, 392], 'sine', 0.15, 0.22, 0.4); }
+    },
+    Flourescent: {
+      click: function () { tone(1800, 0.08, 'square', 0.12, 0, 300); },
+      hover: function () { tone(3000, 0.04, 'square', 0.03, 0, 1800); },
+      go: function () { tone(300, 0.25, 'sawtooth', 0.16, 0, 2400); },
+      stop: function () { tone(2400, 0.25, 'sawtooth', 0.16, 0, 200); },
+      ok: function () { notes([880, 1320, 1760], 'square', 0.1, 0.05); },
+      swoosh: function () { tone(200, 0.3, 'sawtooth', 0.08, 0, 1600); noise(0.3, 0.06, 0, 500, 6000, 'highpass'); },
+      jingle: function () { notes([440, 554, 659, 880, 1109, 1319, 1760], 'square', 0.09, 0.06, 0.12); tone(110, 0.6, 'sawtooth', 0.12, 0, 55); }
+    },
+    Chillax: {
+      click: function () { tone(880, 0.18, 'sine', 0.2, 0, 0, 0.005); tone(1760, 0.08, 'sine', 0.05); },
+      hover: function () { tone(1320, 0.12, 'sine', 0.04); },
+      go: function () { notes([587, 740, 880], 'sine', 0.18, 0.12, 0.5); },
+      stop: function () { notes([880, 659], 'sine', 0.18, 0.15, 0.5); },
+      ok: function () { notes([784, 1175], 'sine', 0.18, 0.14, 0.6); },
+      swoosh: function () { noise(0.6, 0.05, 0, 400, 1200, 'bandpass'); },
+      jingle: function () { [1047, 1319, 1568, 1976, 1568, 2349].forEach(function (f, i) { tone(f, 1.2, 'sine', 0.08, i * 0.13 + Math.random() * 0.04); }); }
+    },
+    Friday: {
+      click: function () { tone(800, 0.12, 'square', 0.08); tone(540, 0.12, 'square', 0.08); },
+      hover: function () { tone(1200 + Math.random() * 600, 0.04, 'triangle', 0.05); },
+      go: function () { tone(523, 0.35, 'sawtooth', 0.14, 0, 0, 0.02); tone(659, 0.35, 'sawtooth', 0.12); tone(784, 0.35, 'sawtooth', 0.12); noise(0.3, 0.1, 0, 6000, 0, 'highpass'); },
+      stop: function () { noise(0.25, 0.25, 0, 3000, 300, 'bandpass'); tone(300, 0.25, 'sawtooth', 0.08, 0, 80); },
+      ok: function () { notes([784, 988, 1175, 1568], 'square', 0.08, 0.06); },
+      swoosh: function () { noise(0.35, 0.12, 0, 300, 5000, 'bandpass'); },
+      jingle: function () {
+        tone(233, 0.9, 'sawtooth', 0.14, 0, 0, 0.03); tone(293, 0.9, 'sawtooth', 0.12, 0, 0, 0.03); tone(349, 0.9, 'sawtooth', 0.12, 0, 0, 0.03);
+        for (var i = 0; i < 4; i++) { tone(120, 0.15, 'sine', 0.35, 0.95 + i * 0.24, 45); noise(0.05, 0.08, 1.07 + i * 0.24, 8000, 0, 'highpass'); }
+        noise(1.2, 0.07, 1.0, 2500, 1200, 'bandpass');
+      }
+    },
+    Monday: {
+      click: function () { tone(110, 0.15, 'sine', 0.3, 0, 60); },
+      hover: function () { tone(180, 0.08, 'sine', 0.05); },
+      go: function () { notes([196, 0, 220], 'triangle', 0.18, 0.3); },
+      stop: function () { tone(220, 0.6, 'sawtooth', 0.08, 0, 110); },
+      ok: function () { tone(262, 0.4, 'sine', 0.15); },
+      swoosh: function () { noise(0.8, 0.05, 0, 600, 200, 'lowpass'); },
+      jingle: function () {
+        var c = audio(); if (!c) { return; }
+        var t = c.currentTime, o = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(180, t); o.frequency.linearRampToValueAtTime(260, t + 0.5); o.frequency.exponentialRampToValueAtTime(90, t + 1.8);
+        flt.type = 'lowpass'; flt.frequency.setValueAtTime(500, t); flt.frequency.linearRampToValueAtTime(1600, t + 0.5); flt.frequency.exponentialRampToValueAtTime(300, t + 1.8);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+        o.connect(flt); flt.connect(g); g.connect(master); o.start(t); o.stop(t + 2);
+      }
+    }
+  };
+  function play(name, theme) { var s = SND[theme || current]; if (s && s[name]) { try { s[name](); } catch (e) { } } }
+
+  /* ---------------- toast + effects ---------------- */
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200); }
+  function confetti(n) {
+    if (reduced) { return; }
+    var pal = THEMES.Friday.pal;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('div'); c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw'; c.style.background = pal[i % pal.length];
+      c.style.animationDuration = (1.8 + Math.random() * 2.2) + 's'; c.style.animationDelay = Math.random() * 0.5 + 's';
+      c.style.borderRadius = Math.random() < 0.4 ? '50%' : '2px';
+      document.body.appendChild(c); setTimeout(c.remove.bind(c), 5000);
+    }
+  }
+  function zzz(x, y) {
+    if (reduced) { return; }
+    for (var i = 0; i < 3; i++) {
+      var z = document.createElement('div'); z.className = 'zzz'; z.textContent = 'z';
+      z.style.left = (x + i * 18) + 'px'; z.style.top = (y - i * 14) + 'px'; z.style.animationDelay = (i * 0.35) + 's'; z.style.fontSize = (1.2 + i * 0.5) + 'rem';
+      document.body.appendChild(z); setTimeout(z.remove.bind(z), 4200);
+    }
+  }
+  function sparkle(x, y) {
+    if (reduced) { return; }
+    var pal = THEMES[current].pal;
+    for (var i = 0; i < 8; i++) {
+      var s = document.createElement('div'), a = i / 8 * Math.PI * 2;
+      s.className = 'sparkle'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.background = pal[i % pal.length];
+      s.style.setProperty('--dx', Math.cos(a) * 40 + 'px'); s.style.setProperty('--dy', Math.sin(a) * 40 + 'px');
+      document.body.appendChild(s); setTimeout(s.remove.bind(s), 700);
+    }
+  }
+
+  /* ---------------- logo ---------------- */
+  var logo = document.getElementById('logo');
+  function buildLogo() {
+    var t = THEMES[current]; logo.innerHTML = '';
+    'JENNIFER'.split('').forEach(function (ch, i) {
+      var s = document.createElement('span'); s.textContent = ch;
+      s.style.setProperty('--i', i); s.style.setProperty('--r', (i % 2 ? 4 : -4));
+      s.style.setProperty('--c', t.letters[i % t.letters.length]); s.style.setProperty('--o1', t.o[0]); s.style.setProperty('--o2', t.o[1]);
+      s.addEventListener('click', function () {
+        s.classList.remove('boing'); void s.offsetWidth; s.classList.add('boing');
+        tone([262, 294, 330, 349, 392, 440, 494, 523][i] * (current === 'Monday' ? 0.5 : 1), 0.25, current === 'Flourescent' ? 'square' : 'triangle', 0.2);
+      });
+      logo.appendChild(s);
+    });
+  }
+
+  /* ---------------- themes ---------------- */
+  function setTheme(name, silent) {
+    if (!THEMES[name]) { return; }
+    current = name; document.body.setAttribute('data-theme', name); store('funTheme', name);
+    document.getElementById('tagline').textContent = THEMES[name].tag;
+    buildLogo();
+    if (!silent) {
+      play('jingle'); toast(name + ': ' + THEMES[name].tag);
+      if (name === 'Friday') { confetti(90); }
+      if (name === 'Monday') { zzz(window.innerWidth / 2, 160); }
+    }
+  }
+  var cards = document.getElementById('themeCards');
+  ORDER.forEach(function (name) {
+    var t = THEMES[name], div = document.createElement('div');
+    div.className = 'card theme-card';
+    div.innerHTML = '<img class="shot" loading="lazy" src="docs/img/theme_' + name + '.png" alt="' + name + ' theme screenshot">' +
+      '<div><h3 style="font-size:1.7rem">' + name + '</h3><p><b>"' + t.tag + '"</b></p><p class="mood">' + t.mood + '</p>' +
+      '<div class="swatches">' + t.pal.map(function (c) { return '<i title="' + c + '" style="background:' + c + '"></i>'; }).join('') + '</div>' +
+      '<p><button class="btn" type="button" data-hear="' + name + '">&#x1F50A; Hear it</button> ' +
+      '<button class="btn alt" type="button" data-apply="' + name + '">&#x1F3A8; Theme this page</button></p></div>';
+    cards.appendChild(div);
+  });
+
+  /* ---------------- menu ---------------- */
+  var menu = document.getElementById('menu'), flyout = document.getElementById('flyout');
+  document.getElementById('themeBlob').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-theme]');
+    if (b && flyout.contains(b)) { setTheme(b.getAttribute('data-theme')); flyout.classList.remove('open'); e.stopPropagation(); return; }
+    flyout.classList.toggle('open'); play('swoosh');
+  });
+  document.getElementById('themeBlob').addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'themeBlob') { e.preventDefault(); e.target.click(); }
+  });
+  document.getElementById('fanBlob').addEventListener('click', function () { menu.classList.toggle('open'); play('swoosh'); });
+  function updateMute() {
+    document.getElementById('muteIcon').innerHTML = muted ? '&#x1F507;' : '&#x1F50A;';
+    document.getElementById('muteLbl').textContent = muted ? 'Sounds off' : 'Sounds on';
+  }
+  document.getElementById('muteBlob').addEventListener('click', function () {
+    muted = !muted; store('funMute', muted ? '1' : '0'); updateMute();
+    if (!muted) { play('ok'); } toast(muted ? 'Shhh. Sounds off.' : 'Sounds on!');
+  });
+  var lastHover = 0;
+  menu.addEventListener('mouseover', function (e) {
+    var b = e.target.closest('.blob'); if (!b || b.contains(e.relatedTarget)) { return; }
+    var now = Date.now(); if (now - lastHover > 90) { lastHover = now; play('hover'); }
+    b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
+  });
+  menu.addEventListener('animationend', function (e) { if (e.animationName === 'wiggle') { e.target.classList.remove('wiggle'); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#themeBlob')) { flyout.classList.remove('open'); } });
+
+  /* scroll spy */
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a.blob'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { return; }
+        links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (l) { var s = document.querySelector(l.getAttribute('href')); if (s) { io.observe(s); } });
+  }
+
+  /* ---------------- global click sounds ---------------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a, button, summary, th, .shot, .swatches i');
+    if (!el) { return; }
+    if (el.hasAttribute('data-hear')) { var n = el.getAttribute('data-hear'); play('jingle', n); if (n === 'Friday') { confetti(40); } if (n === 'Monday') { zzz(e.clientX, e.clientY); } return; }
+    if (el.hasAttribute('data-apply')) { setTheme(el.getAttribute('data-apply')); return; }
+    if (el.closest('#themeBlob') || el.id === 'muteBlob' || el.id === 'fanBlob') { return; }
+    var snd = el.getAttribute('data-snd');
+    if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href').charAt(0) === '#') { play(snd === 'boop' || !snd ? 'swoosh' : snd); if (snd && snd !== 'boop') { sparkle(e.clientX, e.clientY); } menu.classList.remove('open'); return; }
+    if (el.tagName === 'SUMMARY') { play(el.parentNode.open ? 'stop' : 'ok'); return; }
+    play(snd || 'click'); sparkle(e.clientX, e.clientY);
+  });
+
+  /* ---------------- lightbox ---------------- */
+  var lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest('img.shot'); if (!img) { return; }
+    lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = img.alt; lb.classList.add('open');
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); play('stop'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lb.classList.remove('open'); flyout.classList.remove('open'); } });
+
+  /* ---------------- sortable table ---------------- */
+  var table = document.getElementById('fileTable'), sortState = {};
+  table.querySelectorAll('th').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var k = +th.getAttribute('data-k'), num = th.hasAttribute('data-num'), dir = sortState[k] = -(sortState[k] || -1);
+      var body = table.tBodies[0], rows = Array.prototype.slice.call(body.rows);
+      rows.sort(function (a, b) {
+        var x = num ? +a.cells[k].getAttribute('data-v') : a.cells[k].textContent.toLowerCase();
+        var y = num ? +b.cells[k].getAttribute('data-v') : b.cells[k].textContent.toLowerCase();
+        return (x > y ? 1 : x < y ? -1 : 0) * dir;
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+    });
+  });
+
+  /* ---------------- start ---------------- */
+  updateMute();
+  var saved = store('funTheme');
+  var day = new Date().getDay();
+  setTheme(THEMES[saved] ? saved : (day === 5 ? 'Friday' : day === 1 ? 'Monday' : 'Chillax'), true);
+})();
+</script>
+</body>
+</html>

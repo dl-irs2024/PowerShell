@@ -1,0 +1,20 @@
+﻿{
+    "Theme":  "Business",
+    "Engine":  "Auto",
+    "CursorMode":  "Cur",
+    "CursorSize":  32,
+    "Effects":  true,
+    "ScreenTips":  true,
+    "WorkArea":  "OneDriveWarrior",
+    "Plugins":  {
+                    "OneDriveWarrior":  {
+                                            "View":  "Cartoon"
+                                        }
+                },
+    "Window":  {
+                   "Left":  -461,
+                   "Top":  -862,
+                   "Width":  1180,
+                   "Height":  800
+               }
+}
