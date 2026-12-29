@@ -1,0 +1,12 @@
+﻿{
+    "DockScreen":  1,
+    "DockEnabled":  true,
+    "DockMode":  "Reserve",
+    "BubbleY":  null,
+    "BubbleX":  null,
+    "SizePercent":  60,
+    "DockEdge":  "Left",
+    "HoverMs":  800,
+    "Uniform":  true,
+    "BubbleEnabled":  true
+}
